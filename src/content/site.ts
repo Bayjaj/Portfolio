@@ -6,6 +6,8 @@ export const TODO_ADVISOR_VIDEO = "TODO_ADVISOR_VIDEO";
 export type Link = {
   label: string;
   href: string;
+  /** When set, the link renders as an icon button and `label` is its accessible name. */
+  icon?: "youtube";
 };
 
 export type Picture = { src: string; width: number; height: number; alt: string };
@@ -17,6 +19,8 @@ export type Identity = {
   github: string;
   email: string;
   linkedin: string;
+  /** Footer only. */
+  discord: string;
   resume: string;
   portrait: Picture;
 };
@@ -24,6 +28,8 @@ export type Identity = {
 export type Experience = {
   role: string;
   org: string;
+  /** Company logo (160×160 PNG, white background), shown as a 44px tile. */
+  logo: { src: string; alt: string };
   dates: string;
   current: boolean;
   bullets: string[];
@@ -42,7 +48,7 @@ export type Project = {
   stack: string[];
   /** Primary "Visit" link. */
   visit: string;
-  /** Optional secondary text link; hidden while its href is a TODO. */
+  /** Optional secondary link (text or icon button); hidden while its href is a TODO. */
   secondary?: Link;
   media: ProjectMedia;
 };
@@ -60,16 +66,15 @@ export type UiCopy = {
   brand: string;
   titles: { work: string; projects: string; about: string; contact: string };
   nav: { work: string; projects: string; about: string };
-  /** Nav links. */
-  links: { resume: string; github: string; email: string };
-  /** Footer link labels (resume reuses `links.resume`). */
-  footerLinks: { linkedin: string; github: string };
+  /** Text links / buttons in the nav and footer. */
+  links: { resume: string; email: string };
+  /** Accessible names of the brand icon links (nav + footer). */
+  social: { github: string; linkedin: string; discord: string };
   /** Primary project button. */
   visit: string;
   cta: { projects: string };
   /** Copy-to-clipboard email button. */
-  copyEmail: { copied: string; hint: string; announce: string };
-  portraitCaption: string;
+  copyEmail: { copied: string; announce: string };
   /** Accessible name of the focusable ASCII portrait frame. */
   portraitLabel: string;
   /** Caption hint for the ASCII portrait, by primary pointer type. */
@@ -77,7 +82,6 @@ export type UiCopy = {
   now: string;
   /** Labels at the ends of the experience timeline rail. */
   timeline: { top: string; bottom: string };
-  contactLine: string;
   copyright: string;
   /** Mono line on the Open Graph share image. */
   ogTagline: string;
@@ -108,11 +112,11 @@ export const site: SiteContent = {
     heroLine: [
       "Senior at University of Detroit Mercy",
       "D1 Soccer Captain",
-      "Looking for software engineering roles",
     ],
     github: "https://github.com/Bayjaj",
     email: "rpmoody321@gmail.com",
     linkedin: "https://www.linkedin.com/in/ryan-moody321/",
+    discord: "https://discordapp.com/users/337273125332844544",
     resume: TODO_RESUME,
     portrait: {
       src: "/images/portrait.jpg",
@@ -131,21 +135,18 @@ export const site: SiteContent = {
       contact: "Let's build something",
     },
     nav: { work: "work", projects: "projects", about: "about" },
-    links: { resume: "resume", github: "github", email: "email" },
-    footerLinks: { linkedin: "LinkedIn", github: "GitHub" },
+    links: { resume: "resume", email: "email" },
+    social: { github: "GitHub", linkedin: "LinkedIn", discord: "Discord" },
     visit: "Visit",
     cta: { projects: "view projects" },
     copyEmail: {
       copied: "copied ✓",
-      hint: "click to copy",
       announce: "Email address copied to clipboard",
     },
-    portraitCaption: "fig.01 — ryan moody",
     portraitLabel: "ASCII smiley — hover, focus or tap to reveal the photo",
     portraitHint: { fine: "hover to say hi", coarse: "tap to say hi" },
     now: "now",
     timeline: { top: "now", bottom: "2025" },
-    contactLine: "Open to software engineering roles and internships.",
     copyright: "© 2026 Ryan Moody",
     ogTagline: "software engineer · senior at detroit mercy · d1 soccer captain",
   },
@@ -153,6 +154,7 @@ export const site: SiteContent = {
     {
       role: "Undergraduate Research Assistant",
       org: "University of Detroit Mercy",
+      logo: { src: "/images/logos/udm.png", alt: "University of Detroit Mercy logo" },
       dates: "Feb 2026 – Present",
       current: true,
       bullets: [
@@ -163,24 +165,26 @@ export const site: SiteContent = {
     {
       role: "Web Engineer Intern",
       org: "TiriVelo",
+      logo: { src: "/images/logos/tirivelo.png", alt: "TiriVelo logo" },
       dates: "Sep 2025 – Dec 2025",
       current: false,
       bullets: [
         "Built modular frontend architecture and reusable UI components with Next.js, React, TypeScript and Tailwind to speed up feature delivery.",
         "Shipped in weekly Agile sprints; validated with Vercel preview deployments; tracked work in GitHub Projects.",
       ],
-      stack: ["Next.js", "React", "TypeScript", "Tailwind", "Vercel"],
+      stack: ["Agile", "Next.js", "React", "TypeScript"],
     },
     {
       role: "IT Intern",
       org: "3-Dimensional Services Group",
+      logo: { src: "/images/logos/3dsg.png", alt: "3-Dimensional Services Group logo" },
       dates: "May 2025 – Aug 2025",
       current: false,
       bullets: [
         "Onboarded 50+ devices, configuring hardware and user security permissions.",
         "Cleaned and standardized device inventory data with SQL to support future live databases.",
       ],
-      stack: ["SQL"],
+      stack: ["SQL", "Hardware"],
     },
   ],
   projects: [
@@ -206,7 +210,7 @@ export const site: SiteContent = {
       timeframe: "Sep 2026 – Present",
       story:
         "Getting a straight answer about your degree plan usually means waiting for an advising appointment. This assistant answers questions like what to take next or when you'll graduate instantly, grounded in university data that's re-scraped every day.",
-      stack: ["Next.js", "TypeScript", "PostgreSQL", "pgvector", "Drizzle"],
+      stack: ["Next.js", "TypeScript", "PostgreSQL"],
       visit: "https://www.udmadvisor.com/",
       secondary: { label: "Watch demo", href: TODO_ADVISOR_VIDEO },
       media: {
@@ -227,10 +231,10 @@ export const site: SiteContent = {
         { value: "6", label: "games across different genres" },
       ],
       story:
-        "I design, script and publish multiplayer Roblox games end to end, from core gameplay systems to the UI players see.",
-      stack: ["Luau", "Rojo", "Git", "Figma"],
+        "From planning to publishing, I solo develop complete multiplayer experiences: the idea, the gameplay systems, the UI and the launch.",
+      stack: ["Luau", "Figma", "Blender"],
       visit: "https://yanns-studios.vercel.app/",
-      secondary: { label: "YouTube", href: "https://www.youtube.com/@Yann4dev" },
+      secondary: { label: "YouTube channel", href: "https://www.youtube.com/@Yann4dev", icon: "youtube" },
       media: {
         kind: "collage",
         images: [
@@ -255,7 +259,8 @@ export const site: SiteContent = {
         label: "Education",
         value: "B.S. Computer Science + M.S. Software Engineering, University of Detroit Mercy",
       },
-      { label: "Graduating", value: "Apr 2027" },
+      // B.S. Apr 2027, M.S. Apr 2028.
+      { label: "Graduating", value: "Apr 2028" },
       { label: "Athletics", value: "NCAA D1 men's soccer, team captain" },
       { label: "Currently", value: "Research assistant on Clevr AI" },
     ],

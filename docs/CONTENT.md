@@ -4,7 +4,8 @@ Do not invent facts. Anything not here is a `TODO_*` value.
 
 ## Identity
 - Name: Ryan Moody
-- Hero line (three parts, shown separated by signal dots): "Senior at University of Detroit Mercy" · "D1 Soccer Captain" · "Looking for software engineering roles"
+- Hero line (two parts, shown as a list): "Senior at University of Detroit Mercy" · "D1 Soccer Captain"
+- Discord: https://discordapp.com/users/337273125332844544 (footer only)
 - GitHub: https://github.com/Bayjaj
 - Email: rpmoody321@gmail.com · LinkedIn: https://www.linkedin.com/in/ryan-moody321/
 - Resume PDF: TODO_RESUME (Ryan is preparing it). Until then every resume link is hidden; when it exists it will be `public/resume.pdf`.
@@ -12,17 +13,17 @@ Do not invent facts. Anything not here is a `TODO_*` value.
 - OG tagline: "software engineer · senior at detroit mercy · d1 soccer captain"
 
 ## Experience (newest first) — exactly these three
-1. **Undergraduate Research Assistant** — University of Detroit Mercy · Feb 2026 – Present (current)
+1. **Undergraduate Research Assistant** — University of Detroit Mercy (logo `public/images/logos/udm.png`) · Feb 2026 – Present (current)
    - Building Clevr AI with faculty: a 2D + VR platform that teaches programming through puzzle games themed by AI around each student's interests.
    - Stack: three.js, WebXR, React, Blockly, OpenAI API, Supabase
-2. **Web Engineer Intern** — TiriVelo · Sep 2025 – Dec 2025
+2. **Web Engineer Intern** — TiriVelo (logo `public/images/logos/tirivelo.png`) · Sep 2025 – Dec 2025
    - Built modular frontend architecture and reusable UI components with Next.js, React, TypeScript and Tailwind to speed up feature delivery.
    - Shipped in weekly Agile sprints; validated with Vercel preview deployments; tracked work in GitHub Projects.
-   - Stack: Next.js, React, TypeScript, Tailwind, Vercel
-3. **IT Intern** — 3-Dimensional Services Group · May 2025 – Aug 2025
+   - Stack: Agile, Next.js, React, TypeScript
+3. **IT Intern** — 3-Dimensional Services Group (logo `public/images/logos/3dsg.png`) · May 2025 – Aug 2025
    - Onboarded 50+ devices, configuring hardware and user security permissions.
    - Cleaned and standardized device inventory data with SQL to support future live databases.
-   - Stack: SQL
+   - Stack: SQL, Hardware
 
 ## Projects (in this order; every project has ONE primary "Visit" link, no code links)
 1. **Clevr AI** · Feb 2026 – Present
@@ -32,15 +33,15 @@ Do not invent facts. Anything not here is a `TODO_*` value.
    - Image: `public/images/projects/clevr-ai.jpg` (1919x1079 screenshot, level "Farmyard Flow"). Alt: "Clevr AI level Farmyard Flow: a 3D farm grid next to a block-code automation panel".
 2. **AI Academic Advisor** · Sep 2026 – Present
    - Story: "Getting a straight answer about your degree plan usually means waiting for an advising appointment. This assistant answers questions like what to take next or when you'll graduate instantly, grounded in university data that's re-scraped every day."
-   - Stack: Next.js, TypeScript, PostgreSQL, pgvector, Drizzle
+   - Stack: Next.js, TypeScript, PostgreSQL
    - Visit: https://www.udmadvisor.com/
    - Optional demo video: TODO_ADVISOR_VIDEO (secondary "Watch demo" link only when present)
    - Image: `public/images/projects/udm-advisor.jpg` (1919x1079 screenshot of the UDM Advisor Assistant home page). Alt: "UDM Advisor Assistant home page with course viewer, degree plans and chatbot".
 3. **Roblox Game Developer** · May 2025 – Present
    - Stats: "5.37M+" total visits · "6" games across different genres
-   - Story: "I design, script and publish multiplayer Roblox games end to end, from core gameplay systems to the UI players see."
-   - Stack: Luau, Rojo, Git, Figma
-   - Visit: https://yanns-studios.vercel.app/ · secondary link: YouTube https://www.youtube.com/@Yann4dev (YouTube appears ONLY here)
+   - Story: "From planning to publishing, I solo develop complete multiplayer experiences: the idea, the gameplay systems, the UI and the launch."
+   - Stack: Luau, Figma, Blender
+   - Visit: https://yanns-studios.vercel.app/ · secondary link: YouTube https://www.youtube.com/@Yann4dev, shown as a YouTube icon button (YouTube appears ONLY here)
    - Collage images (square, 512x512) in `public/images/projects/roblox/`: hatch-a-dragon, brainrot-tag, grow-bamboo, paint-or-die, back-to-rooms, race-pandas (.jpg). Alts: "Hatch a Dragon! game icon", "BRAINROT TAG! game icon", "Grow Bamboo For Pandas! game icon", "Paint or Die game icon", "Back To Rooms game icon", "Race Pandas! game icon".
 
 ## About me
@@ -48,9 +49,9 @@ Do not invent facts. Anything not here is a `TODO_*` value.
 - Paragraph 2: "Off the keyboard, I captain Detroit Mercy's D1 men's soccer team. Leading a locker room runs on the same things good engineering teams do: clear communication, owning the result, and showing up every day."
 - Facts (label → value):
   - Education → B.S. Computer Science + M.S. Software Engineering, University of Detroit Mercy
-  - Graduating → Apr 2027
+  - Graduating → Apr 2028 (B.S. Apr 2027, M.S. Apr 2028)
   - Athletics → NCAA D1 men's soccer, team captain
   - Currently → Research assistant on Clevr AI
 
 ## Removed (do not render anywhere)
-Robillion, Teaching Assistant role, education-as-a-role row, skills/languages/tools lists, GPA, course list, code/repo links, "built with" footer line, YouTube outside the Roblox project.
+"Looking for software engineering roles", the portrait "fig.01" caption, the big email address in the footer, the "Open to software engineering roles and internships." line, Robillion, Teaching Assistant role, education-as-a-role row, skills/languages/tools lists, GPA, course list, code/repo links, "built with" footer line, YouTube outside the Roblox project.

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
+import { outlineButton } from "./IconLink";
+import { MailIcon } from "./icons";
 
 const { email } = site.identity;
 const { copyEmail, links } = site.ui;
@@ -59,7 +61,6 @@ export function CopyEmail({ variant }: { variant: "nav" | "footer" }) {
     timerRef.current = window.setTimeout(() => setCopied(false), COPIED_MS);
   };
 
-  const idle = variant === "nav" ? links.email : email;
   const footer = variant === "footer";
 
   return (
@@ -70,27 +71,17 @@ export function CopyEmail({ variant }: { variant: "nav" | "footer" }) {
         onClick={onClick}
         className={
           footer
-            ? "group cursor-pointer text-left font-mono"
+            ? `${outlineButton} cursor-pointer gap-2 px-4 font-mono text-[14px]`
             : "cursor-pointer font-mono text-signal hover:brightness-110"
         }
       >
-        <span
-          className={`grid ${
-            footer
-              ? "justify-items-start text-xl text-paper transition-colors group-hover:text-signal md:text-3xl"
-              : "justify-items-end"
-          }`}
-        >
-          <span className={`[grid-area:1/1] ${copied ? "invisible" : ""}`}>{idle}</span>
+        {footer && <MailIcon size={16} />}
+        <span className={`grid ${footer ? "justify-items-start" : "justify-items-end"}`}>
+          <span className={`[grid-area:1/1] ${copied ? "invisible" : ""}`}>{links.email}</span>
           <span className={`[grid-area:1/1] ${copied ? "text-signal" : "invisible"}`}>
             {copyEmail.copied}
           </span>
         </span>
-        {footer && (
-          <span className={`mt-2 block text-[12px] text-mute ${copied ? "invisible" : ""}`}>
-            {copyEmail.hint}
-          </span>
-        )}
       </button>
       <span aria-live="polite" className="sr-only">
         {copied ? copyEmail.announce : ""}

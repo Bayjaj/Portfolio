@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { site } from "@/content/site";
 import { ChipList } from "./Chip";
 import { Container } from "./Container";
@@ -87,16 +88,27 @@ export function Experience() {
                     )}
                   </p>
                   <div className="col-start-2 row-start-2 min-w-0 md:col-start-3 md:row-start-1">
-                    <h3 className="text-xl font-medium leading-7 text-paper md:text-2xl md:leading-8">
-                      {job.role}
-                    </h3>
-                    <p className="mt-1 text-paper-2">{job.org}</p>
+                    {/* Logo tile left of the title + org; its top edge lines up with the title's. */}
+                    <div className="flex items-start gap-4">
+                      <Image
+                        src={job.logo.src}
+                        alt={job.logo.alt}
+                        width={44}
+                        height={44}
+                        className="size-11 shrink-0 overflow-hidden rounded-[8px] ring-1 ring-line-2"
+                      />
+                      <div className="min-w-0">
+                        <h3 className="text-xl font-medium leading-7 text-paper md:text-2xl md:leading-8">
+                          {job.role}
+                        </h3>
+                        <p className="mt-1 text-paper-2">{job.org}</p>
+                      </div>
+                    </div>
                     <ul className="mt-4 space-y-2">
                       {job.bullets.map((b) => (
                         <li key={b} className="flex gap-3 text-[16px] leading-relaxed text-paper-2">
-                          <span aria-hidden className="text-mute">
-                            —
-                          </span>
+                          {/* 6px signal square centred on the first 26px line: (26 − 6) / 2. */}
+                          <span aria-hidden className="mt-[10px] size-1.5 shrink-0 bg-signal" />
                           <span>{b}</span>
                         </li>
                       ))}

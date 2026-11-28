@@ -95,6 +95,81 @@ body {
   }
 }
 
+/*
+ * Project card hover beam: a signal arc (bright head, soft tail) chases itself around the
+ * card's border. ::after is the crisp beam, masked to a 2px ring over the border; ::before
+ * is a blurred, unmasked copy painted behind the (opaque) card, so only the halo outside
+ * the edge shows. Both are absolute + pointer-events: none (no layout impact). The angle is
+ * a registered property so it can be animated; the animation is paused unless the card is
+ * hovered or focused within, so an idle card costs nothing.
+ */
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.beam-card {
+  position: relative;
+  isolation: isolate;
+  border-radius: 8px;
+}
+
+.beam-card::before,
+.beam-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg 270deg,
+    color-mix(in srgb, var(--signal) 35%, transparent) 320deg,
+    var(--signal) 356deg,
+    transparent 360deg
+  );
+  animation: beam-spin 3s linear infinite paused;
+  transition: opacity 300ms ease;
+}
+
+.beam-card::before {
+  z-index: -1;
+  filter: blur(8px);
+}
+
+.beam-card::after {
+  z-index: 1;
+  padding: 2px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.beam-card:is(:hover, :focus-within)::before,
+.beam-card:is(:hover, :focus-within)::after {
+  animation-play-state: running;
+}
+
+.beam-card:is(:hover, :focus-within)::before {
+  opacity: 0.55;
+}
+
+.beam-card:is(:hover, :focus-within)::after {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cursor-blink,
   .node-pulse {
@@ -102,5 +177,15 @@ body {
   }
   .node-pulse {
     opacity: 0;
+  }
+  /* Beam: no rotation, no glow; a static 1px signal border on hover / focus instead. */
+  .beam-card::before {
+    display: none;
+  }
+  .beam-card::after {
+    padding: 1px;
+    background: var(--signal);
+    animation: none;
+    transition: none;
   }
 }

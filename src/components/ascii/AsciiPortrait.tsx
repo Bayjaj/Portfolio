@@ -127,11 +127,11 @@ function drawSmiley(cols: number, rows: number, cellW: number, cellH: number) {
  * The portrait frame: an ASCII smiley drawn on canvas over the real next/image. The photo
  * stays transparent (and so is never the LCP element) until hover / keyboard focus / tap
  * sweeps a scan line down the canvas to reveal it. The reveal is one-way: once revealed
- * it stays for the rest of the page session. Renders the frame and its figcaption.
+ * it stays for the rest of the page session. Renders the frame and the hint line.
  */
 export function AsciiPortrait({ sizes }: { sizes: string }) {
   const { portrait } = site.identity;
-  const { portraitCaption, portraitHint, portraitLabel } = site.ui;
+  const { portraitHint, portraitLabel } = site.ui;
   const frameRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const lineRef = useRef<HTMLDivElement>(null);
@@ -361,20 +361,16 @@ export function AsciiPortrait({ sizes }: { sizes: string }) {
           className="pointer-events-none absolute inset-0 border-t border-signal opacity-0"
         />
       </div>
-      <figcaption className="mt-3 font-mono text-[12px] text-mute">
-        {/* Solid ink plate so the hero field never runs behind the caption; the negative
+      {/* Hint line: made invisible (not removed) after the reveal, so its line box stays and
+          nothing shifts. The frame's aria-label already tells assistive tech what to do. */}
+      <p aria-hidden className={`mt-3 font-mono text-[12px] text-mute ${revealed ? "invisible" : ""}`}>
+        {/* Solid ink plate so the hero field never runs behind the hint; the negative
             margins cancel the padding, so the text stays exactly where it was. */}
         <span className="-mx-1.5 -my-0.5 inline-block bg-ink px-1.5 py-0.5">
-          {portraitCaption}
-          {!revealed && (
-            <span aria-hidden>
-              {" · "}
-              <span className="pointer-coarse:hidden">{portraitHint.fine}</span>
-              <span className="hidden pointer-coarse:inline">{portraitHint.coarse}</span>
-            </span>
-          )}
+          <span className="pointer-coarse:hidden">{portraitHint.fine}</span>
+          <span className="hidden pointer-coarse:inline">{portraitHint.coarse}</span>
         </span>
-      </figcaption>
+      </p>
     </>
   );
 }

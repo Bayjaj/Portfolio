@@ -2,6 +2,8 @@ import Image from "next/image";
 import { isTodo, site, type Project, type ProjectMedia } from "@/content/site";
 import { ChipList } from "./Chip";
 import { Container } from "./Container";
+import { IconLink, outlineButton } from "./IconLink";
+import { YouTubeIcon } from "./icons";
 import { SectionHeader } from "./SectionHeader";
 
 const { projects, ui } = site;
@@ -56,48 +58,59 @@ function Media({ media }: { media: ProjectMedia }) {
 function ProjectCard({ project }: { project: Project }) {
   const secondary = project.secondary && !isTodo(project.secondary.href) ? project.secondary : null;
   return (
-    <article className="group overflow-hidden rounded-[8px] border border-line-2 bg-ink transition-colors hover:border-paper/40 lg:grid lg:grid-cols-[55fr_45fr]">
-      <Media media={project.media} />
-      <div className="p-6 md:p-8">
-        <p className="font-mono text-[13px] text-paper-2">{project.timeframe}</p>
-        <h3 className="mt-2 text-2xl font-medium md:text-3xl">{project.title}</h3>
-        {project.stats && (
-          <dl className="mt-5 flex flex-wrap gap-x-10 gap-y-4">
-            {project.stats.map((s) => (
-              <div key={s.label} className="flex flex-col-reverse">
-                <dt className="mt-1 font-mono text-[12px] text-mute">{s.label}</dt>
-                <dd className="text-3xl font-medium leading-none text-paper">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        <p className="mt-4 text-[17px] leading-relaxed text-paper-2">{project.story}</p>
-        <div className="mt-5">
-          <ChipList items={project.stack} />
-        </div>
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <a
-            href={project.visit}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-[4px] bg-signal px-3 py-2 font-mono text-[12px] text-ink transition-colors hover:brightness-110"
-          >
-            {ui.visit}
-            <span className="sr-only"> {project.title}</span> <span aria-hidden>↗</span>
-          </a>
-          {secondary && (
+    // The beam lives on this wrapper (see .beam-card in globals.css): the article clips its
+    // media to the rounded corners, which would also clip the beam's outer glow.
+    <div className="beam-card">
+      <article className="group overflow-hidden rounded-[8px] border border-line-2 bg-ink transition-colors hover:border-paper/40 lg:grid lg:grid-cols-[55fr_45fr]">
+        <Media media={project.media} />
+        <div className="p-6 md:p-8">
+          <p className="font-mono text-[13px] text-paper-2">{project.timeframe}</p>
+          <h3 className="mt-2 text-2xl font-medium md:text-3xl">{project.title}</h3>
+          {project.stats && (
+            <dl className="mt-5 flex flex-wrap gap-x-10 gap-y-4">
+              {project.stats.map((s) => (
+                <div key={s.label} className="flex flex-col-reverse">
+                  <dt className="mt-1 font-mono text-[12px] text-mute">{s.label}</dt>
+                  <dd className="text-3xl font-medium leading-none text-paper">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <p className="mt-4 text-[17px] leading-relaxed text-paper-2">{project.story}</p>
+          <div className="mt-5">
+            <ChipList items={project.stack} />
+          </div>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
-              href={secondary.href}
+              href={project.visit}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-[13px] text-paper-2 underline-offset-4 transition-colors hover:text-paper hover:underline"
+              className="rounded-[6px] bg-signal px-5 py-2.5 font-mono text-[14px] font-medium leading-5 text-ink transition-[filter] hover:brightness-110"
             >
-              {secondary.label} <span aria-hidden>↗</span>
+              {ui.visit}
+              <span className="sr-only"> {project.title}</span> <span aria-hidden>↗</span>
             </a>
-          )}
+            {secondary?.icon === "youtube" ? (
+              <IconLink href={secondary.href} label={secondary.label}>
+                <YouTubeIcon />
+              </IconLink>
+            ) : (
+              secondary && (
+                <a
+                  href={secondary.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${outlineButton} gap-1.5 px-4 font-mono text-[14px]`}
+                >
+                  {secondary.label}
+                  <span aria-hidden>↗</span>
+                </a>
+              )
+            )}
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
+    </div>
   );
 }
 

@@ -44,17 +44,19 @@ Tokens live in `src/app/globals.css` as CSS variables, exposed to Tailwind via `
 - Type scale: hero name `clamp(48px, 9vw, 120px)` / 500 / tracking -0.03em; section titles 40–56px; body 16–18px / 1.6; labels mono 12px (12px is the minimum anywhere).
 - Section headers are just the title (no command labels): `Experience.`, `Projects.`, `About me.`, footer `Let's build something.`
 - Headings end with a `--signal` period: `Ryan Moody.`
-- Radius 4px for buttons/chips, 8px for cards. Borders 1px. No shadows, no gradients except the ASCII field itself.
+- Radius 4px for chips, 6px for buttons, 8px for cards and logo tiles. Borders 1px. No shadows, no gradients except the ASCII field and the project-card hover beam.
+- Buttons: primary = `--signal` fill, `--ink` mono 14px/500 text (5.5:1); secondary = 40px outline (`--paper` at 40%, hover full `--paper` + signal icon). Brand icons (GitHub, LinkedIn, Discord, YouTube) are inline SVGs in `src/components/icons.tsx`; icon-only links carry an `aria-label`.
+- List markers: 6px solid `--signal` squares (hero line, experience bullets).
 - Max content width 1120px, side gutter 16px mobile / 24px desktop.
 - Motion: respects `prefers-reduced-motion` everywhere (static frame, no loops). Section entrance = text "decode" (random glyphs settle into real text, ≤ 600 ms) triggered once by IntersectionObserver.
 
 ## Page structure (single page, `src/app/page.tsx`)
-1. **Sticky nav** — left `ryan.moody_` (blinking signal cursor). Right: anchor links (work, projects, about) + `resume ↓` (when present), `github`, `email` (signal; copies the address). Collapses to github + email on mobile.
-2. **Hero (`#top`, full viewport)** — background: animated ASCII field on canvas, brightening around the pointer. Foreground: name, hero line (three parts separated by signal dots), one CTA (`view projects`). **AsciiPortrait**: an ASCII smiley on canvas (shimmer, blinks every 4–6 s) that reveals the real photo with a top→bottom scan line on hover / focus / tap — one-way, it stays revealed. Right column on ≥1024px, below the CTA on smaller screens.
-3. **Experience (`#work`)** — vertical timeline of the three roles: dates | rail | content on md+ (rail on the left, dates above each role on mobile). The rail's signal fill is scroll-linked; nodes turn signal as the fill passes; the current role's node pulses.
-4. **Projects (`#projects`)** — three full-width cards: media left (screenshot, or the Roblox icon collage), text right (timeframe, title, stats, story, stack chips, `Visit ↗` + optional secondary link). Stacked below 1024px.
+1. **Sticky nav** — left `ryan.moody_` (blinking signal cursor). Right: anchor links (work, projects, about) + `resume ↓` (when present), GitHub icon, `email` (signal; copies the address). Collapses to GitHub icon + email on mobile.
+2. **Hero (`#top`, full viewport)** — background: animated ASCII field on canvas, brightening around the pointer. Foreground: name, hero line (two parts, signal-square list), one CTA (`view projects`). **AsciiPortrait**: an ASCII smiley on canvas (shimmer, blinks every 4–6 s) that reveals the real photo with a top→bottom scan line on hover / focus / tap — one-way, it stays revealed. Right column on ≥1024px, below the CTA on smaller screens. Under it only a hint (`hover to say hi` / `tap to say hi`) that turns invisible after the reveal (its line is kept, no shift).
+3. **Experience (`#work`)** — vertical timeline of the three roles: dates | rail | content on md+ (rail on the left, dates above each role on mobile). The rail's signal fill is scroll-linked; nodes turn signal as the fill passes; the current role's node pulses. Each role shows its company logo as a 44px tile left of the title + org.
+4. **Projects (`#projects`)** — three full-width cards: media left (screenshot, or the Roblox icon collage), text right (timeframe, title, stats, story, stack chips, `Visit ↗` + optional secondary: Roblox's YouTube icon button, or a `Watch demo` outline button). Stacked below 1024px. On hover / focus-within a signal beam chases around the card border (`.beam-card`, CSS only; static 1px signal border under reduced motion).
 5. **About me (`#about`)** — two paragraphs + a facts definition list.
-6. **Contact footer (`#contact`)** — huge `Let's build something.`, contact line, the email address as a copy-to-clipboard button, LinkedIn / GitHub (/ resume) links, copyright.
+6. **Contact footer (`#contact`)** — compact: `Let's build something.` (`clamp(32px, 5vw, 64px)`), one row of actions (`email` copy-to-clipboard outline button with mail icon, LinkedIn / GitHub / Discord icon buttons, resume when present), `© 2026 Ryan Moody`.
 
 ## Content
 All copy and links live in **one typed file**, `src/content/site.ts`; components never hardcode copy. Facts come only from `docs/CONTENT.md`; unknown values are `TODO_*` strings, and any link whose value is a TODO is not rendered.

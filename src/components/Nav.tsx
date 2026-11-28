@@ -1,6 +1,7 @@
 import { isTodo, site } from "@/content/site";
 import { Container } from "./Container";
 import { CopyEmail } from "./CopyEmail";
+import { GitHubIcon } from "./icons";
 
 const { identity, ui } = site;
 
@@ -51,9 +52,10 @@ export function Nav() {
                   href={identity.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={linkClass}
+                  aria-label={ui.social.github}
+                  className={`${linkClass} flex items-center`}
                 >
-                  {ui.links.github} <span aria-hidden>↗</span>
+                  <GitHubIcon />
                 </a>
               </li>
               <li>
