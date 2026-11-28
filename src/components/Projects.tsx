@@ -1,88 +1,100 @@
-import { liveLinks, site, type Project } from "@/content/site";
-import { AsciiAnimation } from "./ascii/AsciiAnimation";
+import Image from "next/image";
+import { isTodo, site, type Project, type ProjectMedia } from "@/content/site";
 import { ChipList } from "./Chip";
 import { Container } from "./Container";
 import { SectionHeader } from "./SectionHeader";
 
-const { projects, also, ui, sections } = site;
+const { projects, ui } = site;
 
-const fields = ["problem", "approach", "role"] as const;
+// Media panel width: ~55% of the 1072px card on lg+, full card width when stacked.
+const SHOT_SIZES =
+  "(min-width: 1120px) 590px, (min-width: 1024px) 53vw, (min-width: 768px) calc(100vw - 48px), calc(100vw - 32px)";
+const ICON_SIZES = "(min-width: 1120px) 180px, (min-width: 1024px) 17vw, calc((100vw - 96px) / 3)";
 
-function ProjectCard({ project, wide }: { project: Project; wide: boolean }) {
-  const links = liveLinks(project.links);
-  return (
-    <article
-      className={`overflow-hidden rounded-[8px] border border-line-2 bg-ink transition-colors hover:border-paper/40 ${
-        wide ? "md:col-span-2 md:grid md:grid-cols-[2fr_3fr]" : ""
-      }`}
-    >
-      <div
-        data-slot="ascii-preview"
-        aria-hidden
-        className={`h-[180px] overflow-hidden border-b border-line-2 bg-ink-2 ${
-          wide ? "md:h-auto md:min-h-[180px] md:border-b-0 md:border-r" : ""
-        }`}
-      >
-        <AsciiAnimation
-          frames={project.previewFrames}
-          fps={project.previewFps}
-          className="overflow-hidden p-4 font-mono text-[11px] leading-[1.15] text-signal"
+function Media({ media }: { media: ProjectMedia }) {
+  if (media.kind === "image") {
+    const { image } = media;
+    return (
+      // The spacer keeps at least 16:10; on lg the cell may grow with the text column and
+      // the cover-fit image fills it.
+      <div className="relative overflow-hidden bg-ink-2">
+        <div aria-hidden className="aspect-[16/10]" />
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          sizes={SHOT_SIZES}
+          className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.02]"
         />
       </div>
-      <div className="p-5 md:p-6">
-        <div className="flex flex-wrap items-center gap-3">
-          <h3 className="text-2xl font-medium">{project.title}</h3>
-          {project.metric && (
-            <span className="rounded-[4px] border border-signal/40 px-2 py-0.5 font-mono text-[11px] text-signal">
-              {project.metric}
-            </span>
-          )}
-        </div>
-        <p className="mt-1 text-paper-2">{project.pitch}</p>
-        <dl className="mt-5 space-y-3">
-          {fields.map((f) =>
-            project[f] ? (
-              <div key={f}>
-                <dt className="font-mono text-[11px] text-mute">{ui.projectFields[f]}</dt>
-                <dd className="mt-0.5 text-[15px] text-paper-2">{project[f]}</dd>
+    );
+  }
+  return (
+    <div className="flex items-center bg-ink-2 p-4">
+      <ul className="grid w-full grid-cols-3 gap-2">
+        {media.images.map((img) => (
+          <li
+            key={img.src}
+            className="motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
+          >
+            <Image
+              src={img.src}
+              alt={img.alt}
+              width={img.width}
+              height={img.height}
+              sizes={ICON_SIZES}
+              className="h-auto w-full rounded-[6px]"
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  const secondary = project.secondary && !isTodo(project.secondary.href) ? project.secondary : null;
+  return (
+    <article className="group overflow-hidden rounded-[8px] border border-line-2 bg-ink transition-colors hover:border-paper/40 lg:grid lg:grid-cols-[55fr_45fr]">
+      <Media media={project.media} />
+      <div className="p-6 md:p-8">
+        <p className="font-mono text-[13px] text-paper-2">{project.timeframe}</p>
+        <h3 className="mt-2 text-2xl font-medium md:text-3xl">{project.title}</h3>
+        {project.stats && (
+          <dl className="mt-5 flex flex-wrap gap-x-10 gap-y-4">
+            {project.stats.map((s) => (
+              <div key={s.label} className="flex flex-col-reverse">
+                <dt className="mt-1 font-mono text-[12px] text-mute">{s.label}</dt>
+                <dd className="text-3xl font-medium leading-none text-paper">{s.value}</dd>
               </div>
-            ) : null,
-          )}
-        </dl>
-        {project.highlights && (
-          <ul className="mt-5 space-y-1.5">
-            {project.highlights.map((h) => (
-              <li key={h} className="flex gap-3 text-[15px] text-paper-2">
-                <span aria-hidden className="text-mute">
-                  —
-                </span>
-                <span>{h}</span>
-              </li>
             ))}
-          </ul>
+          </dl>
         )}
+        <p className="mt-4 text-[17px] leading-relaxed text-paper-2">{project.story}</p>
         <div className="mt-5">
           <ChipList items={project.stack} />
         </div>
-        {links.length > 0 && (
-          <div className="mt-5 flex flex-wrap gap-3">
-            {links.map((l, i) => (
-              <a
-                key={l.href}
-                href={l.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`rounded-[4px] px-3 py-2 font-mono text-[12px] transition-colors ${
-                  i === 0
-                    ? "bg-signal text-ink hover:brightness-110"
-                    : "border border-paper text-paper hover:bg-paper hover:text-ink"
-                }`}
-              >
-                {l.label} <span aria-hidden>↗</span>
-              </a>
-            ))}
-          </div>
-        )}
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a
+            href={project.visit}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-[4px] bg-signal px-3 py-2 font-mono text-[12px] text-ink transition-colors hover:brightness-110"
+          >
+            {ui.visit}
+            <span className="sr-only"> {project.title}</span> <span aria-hidden>↗</span>
+          </a>
+          {secondary && (
+            <a
+              href={secondary.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-[13px] text-paper-2 underline-offset-4 transition-colors hover:text-paper hover:underline"
+            >
+              {secondary.label} <span aria-hidden>↗</span>
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );
@@ -92,27 +104,11 @@ export function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-title" className="py-20 md:py-28">
       <Container>
-        <SectionHeader label={sections.projects} title={ui.titles.projects} id="projects-title" />
-        <div className="grid gap-4 md:grid-cols-2">
-          {projects.map((p, i) => (
-            <ProjectCard
-              key={p.title}
-              project={p}
-              wide={projects.length % 2 === 1 && i === projects.length - 1}
-            />
+        <SectionHeader title={ui.titles.projects} id="projects-title" />
+        <div className="grid gap-6 md:gap-8">
+          {projects.map((p) => (
+            <ProjectCard key={p.title} project={p} />
           ))}
-        </div>
-        <div className="mt-10 border-t border-line pt-6">
-          <p className="font-mono text-[12px] text-mute">{ui.also}</p>
-          <ul className="mt-4 space-y-4">
-            {also.map((a) => (
-              <li key={a.title}>
-                <p className="font-medium">{a.title}</p>
-                <p className="mt-1 text-[15px] text-paper-2">{a.description}</p>
-                <p className="mt-2 font-mono text-[12px] text-mute">{a.tagline}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </Container>
     </section>

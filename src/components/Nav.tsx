@@ -1,5 +1,6 @@
 import { isTodo, site } from "@/content/site";
 import { Container } from "./Container";
+import { CopyEmail } from "./CopyEmail";
 
 const { identity, ui } = site;
 
@@ -56,9 +57,7 @@ export function Nav() {
                 </a>
               </li>
               <li>
-                <a href={`mailto:${identity.email}`} className="text-signal hover:brightness-110">
-                  {ui.links.email}
-                </a>
+                <CopyEmail variant="nav" />
               </li>
             </ul>
           </nav>

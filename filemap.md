@@ -12,30 +12,31 @@
 - `postcss.config.mjs` — Tailwind v4 PostCSS plugin
 - `next-env.d.ts` — Next.js types (generated, gitignored)
 - `src/app/layout.tsx` — root layout: fonts (`--font-grotesk`, `--font-jetbrains`; mono falls back to metric-compatible Courier New), metadata (`metadataBase` from `NEXT_PUBLIC_SITE_URL`, OG/Twitter, robots), viewport `themeColor`
-- `src/app/globals.css` — design tokens + Tailwind `@theme`, base styles, `cursor-blink` keyframes, `.ascii-field-mask` (hero field fades)
+- `src/app/globals.css` — design tokens + Tailwind `@theme`, base styles, `cursor-blink` / `node-pulse` keyframes, `.ascii-field-mask` (hero field fades)
 - `src/app/page.tsx` — single page: Nav, main(Hero, Experience, Projects, About), Footer
 - `src/app/opengraph-image.tsx` — static 1200×630 share image (`next/og`, default font, ASCII texture band)
 - `src/app/twitter-image.tsx` — re-exports `opengraph-image`
 - `src/app/icon.tsx` / `src/app/apple-icon.tsx` — 32×32 favicon / 180×180 apple-touch icon (`IconMark`)
-- `src/content/site.ts` — typed site content (facts, `ui` interface copy incl. `ogTagline`, project preview art + `previewFrames` generators), `isTodo` / `liveLinks` helpers
+- `src/content/site.ts` — typed site content (identity + hero line, experience, projects with media, about, `ui` interface copy incl. `ogTagline`), `isTodo` helper
 - `src/components/` — UI sections (server components; motion lives in `ascii/`)
   - `Container.tsx` — max-width wrapper with gutters
-  - `SectionHeader.tsx` — mono command label + h2 (`DecodeText`) with signal period
+  - `SectionHeader.tsx` — h2 (`DecodeText`) with signal period
   - `Chip.tsx` — `Chip` / `ChipList` stack chips
-  - `Portrait.tsx` — `AsciiPortrait` frame + caption with pointer-type hint (Hero lg+ with `fetchPriority="high"`, About <lg; both lazy)
+  - `Portrait.tsx` — `<figure>` around `AsciiPortrait` (Hero: lg+ right column and <lg below the CTA; both lazy)
+  - `CopyEmail.tsx` — client: email copy-to-clipboard button (`nav` / `footer` variants, "copied ✓" + aria-live)
   - `Nav.tsx` — skip link + sticky header nav
-  - `Hero.tsx` — `#top`; `AsciiField` (slot `ascii-field`), `DecodeText` name, slot `ascii-portrait`
-  - `Experience.tsx` — `#work` git-log timeline + education row
-  - `Projects.tsx` — `#projects` cards (slot `ascii-preview` → `AsciiAnimation`) + "also" row
-  - `About.tsx` — `#about` leadership, skills, portrait / slot `ascii-ball` → `AsciiBall`
-  - `Footer.tsx` — `#contact` heading (`DecodeText`), links, copyright
+  - `Hero.tsx` — `#top`; `AsciiField` (slot `ascii-field`), `DecodeText` name, hero line, slot `ascii-portrait`
+  - `Experience.tsx` — `#work` vertical timeline (rail, nodes, segments)
+  - `TimelineRail.tsx` — client: scroll-linked rail fill + node `data-passed` (rAF-throttled, IO-gated)
+  - `Projects.tsx` — `#projects` full-width cards (screenshot via next/image or Roblox icon collage)
+  - `About.tsx` — `#about` paragraphs + facts list
+  - `Footer.tsx` — `#contact` heading (`DecodeText`), `CopyEmail`, links, copyright
   - `IconMark.tsx` — `next/og` art shared by `icon.tsx` / `apple-icon.tsx` (ink square, "r" + signal "_")
 - `src/components/ascii/` — client motion components (reduced-motion static, pause off-screen/hidden tab)
   - `motion.ts` — `useReducedMotion`, `runVisibleLoop` (fps-throttled rAF gated by IO + visibility), `observeSize`, token/font helpers, `RAMP`
   - `AsciiField.tsx` — hero canvas field (glyph atlas, pointer glow, boot sweep)
-  - `AsciiPortrait.tsx` — next/image + ASCII canvas overlay, shimmer, scan-line reveal on hover/focus/tap
+  - `AsciiPortrait.tsx` — procedural ASCII smiley canvas (shimmer, blink) over next/image; one-way scan-line reveal on hover/focus/tap; renders the figcaption
   - `DecodeText.tsx` — heading glyph-decode overlay (per-char, zero layout shift) + signal period
-  - `AsciiAnimation.tsx` — `<pre>` that cycles authored frames while in view
-  - `AsciiBall.tsx` — procedural rotating ASCII soccer ball (`<pre>`)
 - `public/` — static assets (portrait; `resume.pdf` goes here — see README)
 - `public/images/portrait.jpg` — hero portrait
+- `public/images/projects/` — project screenshots (`clevr-ai.jpg`, `udm-advisor.jpg`) and `roblox/` game icons (512×512)

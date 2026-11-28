@@ -1,6 +1,6 @@
 # Ryan Moody — portfolio
 
-Single-page portfolio for Ryan Moody, software engineer: experience, selected projects and contact, styled as a dark terminal page with hand-built ASCII motion (a pointer-reactive hero field, an ASCII portrait that decodes into the photo, animated project previews). All animation respects `prefers-reduced-motion` and pauses off-screen.
+Single-page portfolio for Ryan Moody, software engineer: experience, selected projects and contact, styled as a dark terminal page with hand-built ASCII motion (a pointer-reactive hero field, an ASCII smiley that reveals the portrait photo, a scroll-linked experience timeline). All animation respects `prefers-reduced-motion` and pauses off-screen.
 
 ## Stack
 
@@ -27,11 +27,11 @@ npm run lint
 1. Drop the PDF at `public/resume.pdf`.
 2. In `src/content/site.ts`, set `identity.resume` to `"/resume.pdf"` (replacing `TODO_RESUME`).
 
-That is all: the nav "resume ↓" link, the hero button (which switches from "email me" to "download resume") and the footer "resume ↓" link all appear automatically once the value is no longer a `TODO_`.
+That is all: the nav "resume ↓" link and the footer "resume ↓" link appear automatically once the value is no longer a `TODO_`.
 
 ### Add the AI Advisor demo video
 
-In `src/content/site.ts`, find the "AI Academic Advisor" project and replace the `TODO_ADVISOR_VIDEO` href of the "Watch demo" link with the video URL — either an unlisted YouTube link (`https://youtu.be/...`) or a file you put in `public/` (e.g. `public/advisor-demo.mp4` → `"/advisor-demo.mp4"`). The button appears on the card once it is set.
+In `src/content/site.ts`, find the "AI Academic Advisor" project and replace the `TODO_ADVISOR_VIDEO` href of its `secondary` "Watch demo" link with the video URL — either an unlisted YouTube link (`https://youtu.be/...`) or a file you put in `public/` (e.g. `public/advisor-demo.mp4` → `"/advisor-demo.mp4"`). The "Watch demo ↗" link appears on the card once it is set.
 
 ## Deploy (Vercel)
 

@@ -1,53 +1,43 @@
 import { site } from "@/content/site";
-import { AsciiBall } from "./ascii/AsciiBall";
-import { ChipList } from "./Chip";
 import { Container } from "./Container";
-import { Portrait } from "./Portrait";
 import { SectionHeader } from "./SectionHeader";
 
-const { leadership, skills, ui, sections } = site;
+const { about, ui } = site;
 
-const skillRows = [
-  { label: ui.skills.languages, items: skills.languages },
-  { label: ui.skills.tools, items: skills.tools },
-];
+/** Renders `text`, giving the first occurrence of `phrase` a subtle signal underline. */
+function withHighlight(text: string, phrase: string) {
+  const at = text.indexOf(phrase);
+  if (at < 0) return text;
+  return (
+    <>
+      {text.slice(0, at)}
+      <span className="underline decoration-signal decoration-2 underline-offset-[6px]">{phrase}</span>
+      {text.slice(at + phrase.length)}
+    </>
+  );
+}
 
 export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="py-20 md:py-28">
       <Container>
-        <SectionHeader label={sections.about} title={ui.titles.about} id="about-title" />
-        <div className="grid gap-10 md:grid-cols-[1fr_1fr]">
-          <div>
-            <h3 className="text-2xl font-medium">{leadership.title}</h3>
-            <p className="mt-2 font-mono text-[12px] text-mute">
-              {leadership.org} · {leadership.dates}
-            </p>
-            <p className="mt-4 text-paper-2">{leadership.description}</p>
-            <div className="mt-10">
-              <p className="font-mono text-[12px] text-mute">{ui.skills.label}</p>
-              <div className="mt-4 space-y-4">
-                {skillRows.map((row) => (
-                  <div key={row.label}>
-                    <p className="mb-2 font-mono text-[11px] text-mute">{row.label}</p>
-                    <ChipList items={row.items} />
-                  </div>
-                ))}
+        <SectionHeader title={ui.titles.about} id="about-title" />
+        <div className="grid gap-12 md:grid-cols-[3fr_2fr]">
+          <div className="space-y-6">
+            {about.paragraphs.map((p) => (
+              <p key={p} className="text-lg leading-relaxed text-paper md:text-xl">
+                {withHighlight(p, about.highlight)}
+              </p>
+            ))}
+          </div>
+          <dl>
+            {about.facts.map((f) => (
+              <div key={f.label} className="border-t border-line py-4">
+                <dt className="font-mono text-[12px] text-mute">{f.label}</dt>
+                <dd className="mt-1 text-[16px] text-paper-2">{f.value}</dd>
               </div>
-            </div>
-          </div>
-          <div>
-            <div className="lg:hidden">
-              <Portrait sizes="(min-width: 768px) 50vw, 100vw" />
-            </div>
-            <div
-              data-slot="ascii-ball"
-              aria-hidden
-              className="hidden h-[220px] items-center justify-center lg:flex"
-            >
-              <AsciiBall className="font-mono text-[13px] leading-[1.15] text-paper" />
-            </div>
-          </div>
+            ))}
+          </dl>
         </div>
       </Container>
     </section>

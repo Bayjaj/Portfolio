@@ -10,7 +10,7 @@ export const contentType = "image/png";
 
 const INK = "#0B0B0C";
 const PAPER = "#EDEBE4";
-const MUTE = "#8A877F";
+const MUTE = "#A9A69E";
 const DIM = "#2C2C2E";
 const SIGNAL = "#FF3B1F";
 const RAMP = " .:-=+*#%@";

@@ -35,26 +35,26 @@ Tokens live in `src/app/globals.css` as CSS variables, exposed to Tailwind via `
 | `--ink-2` | `#121214` | card / preview backgrounds |
 | `--line` | `#1E1E20` (section dividers), `--line-2` `#2A2A2C` (card borders) | hairlines |
 | `--paper` | `#EDEBE4` | primary text |
-| `--paper-2` | `#BDBAB2` | secondary text |
-| `--mute` | `#8A877F` | labels, metadata |
+| `--paper-2` | `#DAD7CF` | secondary body text (bullets, stories, org names) |
+| `--mute` | `#A9A69E` | small metadata only (mono labels, captions) |
 | `--ascii-dim` | `#2C2C2E` | background ASCII field |
 | `--signal` | `#FF3B1F` | single accent: CTAs, dates of current roles, cursor, the period after headings |
 
-- Dark only (it is the identity). Contrast: all text ≥ 4.5:1 on `--ink` (`--mute` passes at 5.6:1; verify).
-- Type scale: hero name `clamp(48px, 9vw, 120px)` / 500 / tracking -0.03em; section titles 40–56px; body 16–18px / 1.6; labels mono 12px uppercase-free, letter-spacing 0.08em.
-- Section labels are terminal commands: `01 / whoami`, `02 / git log --experience`, `03 / ls ./projects`, `04 / off-the-keyboard`, `05 / contact`.
+- Dark only (it is the identity). Contrast: all text ≥ 4.5:1 on `--ink` (`--mute` ≈ 8:1, `--paper-2` ≈ 13:1).
+- Type scale: hero name `clamp(48px, 9vw, 120px)` / 500 / tracking -0.03em; section titles 40–56px; body 16–18px / 1.6; labels mono 12px (12px is the minimum anywhere).
+- Section headers are just the title (no command labels): `Experience.`, `Projects.`, `About me.`, footer `Let's build something.`
 - Headings end with a `--signal` period: `Ryan Moody.`
 - Radius 4px for buttons/chips, 8px for cards. Borders 1px. No shadows, no gradients except the ASCII field itself.
 - Max content width 1120px, side gutter 16px mobile / 24px desktop.
 - Motion: respects `prefers-reduced-motion` everywhere (static frame, no loops). Section entrance = text "decode" (random glyphs settle into real text, ≤ 600 ms) triggered once by IntersectionObserver.
 
 ## Page structure (single page, `src/app/page.tsx`)
-1. **Sticky nav** — left `ryan.moody_` (blinking signal cursor). Right: anchor links (work, projects, about) + `resume ↓`, `github`, `email` (email in signal). Collapses to the three action links on mobile.
-2. **Hero (`#top`, full viewport)** — background: animated ASCII field on canvas (layered sine/noise mapped to ` .:-=+*#%@`, dim color), brightening in a radius around the pointer. Foreground: `> whoami` label, name, one-line pitch, meta line, two CTAs (`view projects` signal-filled, `download resume` outline). Right side on ≥1024px: **AsciiPortrait** (photo rendered as ASCII, resolves to the real photo on hover/tap; placeholder until photo supplied).
-3. **Experience (`#work`)** — git-log style timeline: date column (mono, signal for current) + role, org, 1–2 bullet outcomes, stack chips. Includes education line at the end.
-4. **Projects (`#projects`)** — featured cards (2-up desktop, 1-up mobile), each with an ASCII preview panel (hand-authored art per project, subtle animation), title, one-sentence pitch, problem/approach/result (3 short lines), stack chips, metric badge, Live / Code buttons. Then a compact "also" row.
-5. **About (`#about`)** — short personal paragraph + D1 soccer captain strip with an animated ASCII ball.
-6. **Contact footer (`#contact`)** — huge `Let's build something.`, links (email, LinkedIn, GitHub, resume, YouTube), copyright line.
+1. **Sticky nav** — left `ryan.moody_` (blinking signal cursor). Right: anchor links (work, projects, about) + `resume ↓` (when present), `github`, `email` (signal; copies the address). Collapses to github + email on mobile.
+2. **Hero (`#top`, full viewport)** — background: animated ASCII field on canvas, brightening around the pointer. Foreground: name, hero line (three parts separated by signal dots), one CTA (`view projects`). **AsciiPortrait**: an ASCII smiley on canvas (shimmer, blinks every 4–6 s) that reveals the real photo with a top→bottom scan line on hover / focus / tap — one-way, it stays revealed. Right column on ≥1024px, below the CTA on smaller screens.
+3. **Experience (`#work`)** — vertical timeline of the three roles: dates | rail | content on md+ (rail on the left, dates above each role on mobile). The rail's signal fill is scroll-linked; nodes turn signal as the fill passes; the current role's node pulses.
+4. **Projects (`#projects`)** — three full-width cards: media left (screenshot, or the Roblox icon collage), text right (timeframe, title, stats, story, stack chips, `Visit ↗` + optional secondary link). Stacked below 1024px.
+5. **About me (`#about`)** — two paragraphs + a facts definition list.
+6. **Contact footer (`#contact`)** — huge `Let's build something.`, contact line, the email address as a copy-to-clipboard button, LinkedIn / GitHub (/ resume) links, copyright.
 
 ## Content
 All copy and links live in **one typed file**, `src/content/site.ts`; components never hardcode copy. Facts come only from `docs/CONTENT.md`; unknown values are `TODO_*` strings, and any link whose value is a TODO is not rendered.

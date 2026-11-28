@@ -6,8 +6,8 @@
   --line: #1e1e20;
   --line-2: #2a2a2c;
   --paper: #edebe4;
-  --paper-2: #bdbab2;
-  --mute: #8a877f;
+  --paper-2: #dad7cf;
+  --mute: #a9a69e;
   --ascii-dim: #2c2c2e;
   --signal: #ff3b1f;
 }
@@ -60,6 +60,22 @@ body {
   animation: blink 1s steps(1, end) infinite;
 }
 
+/* Experience timeline: soft ring pulsing out of the current-role node. */
+@keyframes node-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.node-pulse {
+  animation: node-pulse 2s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+
 /* Hero ASCII field: fade out at the bottom; on lg also dim it behind the text column. */
 .ascii-field-mask {
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent);
@@ -80,7 +96,11 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cursor-blink {
+  .cursor-blink,
+  .node-pulse {
     animation: none;
+  }
+  .node-pulse {
+    opacity: 0;
   }
 }
