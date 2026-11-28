@@ -140,7 +140,7 @@ export const site: SiteContent = {
       hint: "click to copy",
       announce: "Email address copied to clipboard",
     },
-    portraitCaption: "fig.01 — corner kick",
+    portraitCaption: "fig.01 — ryan moody",
     portraitLabel: "ASCII smiley — hover, focus or tap to reveal the photo",
     portraitHint: { fine: "hover to say hi", coarse: "tap to say hi" },
     now: "now",

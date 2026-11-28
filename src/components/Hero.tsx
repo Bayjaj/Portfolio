@@ -24,26 +24,14 @@ export function Hero() {
             >
               <DecodeText text={identity.name} />
             </h1>
-            <p className="mt-6 max-w-[640px] text-lg leading-snug text-paper-2 md:text-2xl">
-              {parts.map((part, i) => (
-                <span key={part}>
-                  {/* Each part stays on one line (below 375px the longest part would not
-                      fit, so it may wrap); the dot travels with the part before it. */}
-                  <span className="min-[375px]:whitespace-nowrap">
-                    {part}
-                    {i < parts.length - 1 && (
-                      <>
-                        <span className="sr-only">,</span>{" "}
-                        <span aria-hidden className="text-signal">
-                          ·
-                        </span>
-                      </>
-                    )}
-                  </span>
-                  {i < parts.length - 1 && " "}
-                </span>
+            <ul className="mt-6 space-y-1.5 text-lg leading-snug text-paper-2 md:text-2xl">
+              {parts.map((part) => (
+                <li key={part} className="flex items-baseline gap-3">
+                  <span aria-hidden className="inline-block h-2 w-2 shrink-0 -translate-y-[0.2em] bg-signal" />
+                  {part}
+                </li>
               ))}
-            </p>
+            </ul>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#projects"

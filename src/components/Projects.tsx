@@ -15,17 +15,18 @@ function Media({ media }: { media: ProjectMedia }) {
   if (media.kind === "image") {
     const { image } = media;
     return (
-      // The spacer keeps at least 16:10; on lg the cell may grow with the text column and
-      // the cover-fit image fills it.
-      <div className="relative overflow-hidden bg-ink-2">
-        <div aria-hidden className="aspect-[16/10]" />
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          sizes={SHOT_SIZES}
-          className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.02]"
-        />
+      // Whole screenshot, uncropped, centered on the panel like the Roblox collage.
+      <div className="flex items-center bg-ink-2 p-4">
+        <div className="w-full overflow-hidden rounded-[6px] border border-line-2">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            sizes={SHOT_SIZES}
+            className="h-auto w-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.02]"
+          />
+        </div>
       </div>
     );
   }
