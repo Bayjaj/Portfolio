@@ -4,7 +4,14 @@ Do not invent facts. Anything not here is a `TODO_*` value.
 
 ## Identity
 - Name: Ryan Moody
-- Hero line (two parts, shown as a list): "Senior at University of Detroit Mercy" · "D1 Soccer Captain"
+- Hero (centered):
+  - Status pill: "Looking for work"
+  - Location: "Royal Oak, MI"
+  - Role (under the name): "Software Engineer"
+  - Highlights row: "D1 Soccer Captain" · "Detroit Mercy" · "Graduating 2028"
+  - Actions: "Projects" (#projects, primary) · "Experience" (#work, outline) · icon links LinkedIn, GitHub, Instagram
+- Instagram: https://www.instagram.com/ryan_moody4/ (hero only)
+- No age anywhere.
 - Discord: https://discordapp.com/users/337273125332844544 (footer only)
 - GitHub: https://github.com/Bayjaj
 - Email: rpmoody321@gmail.com · LinkedIn: https://www.linkedin.com/in/ryan-moody321/
@@ -45,8 +52,8 @@ Do not invent facts. Anything not here is a `TODO_*` value.
    - Collage images (square, 512x512) in `public/images/projects/roblox/`: hatch-a-dragon, brainrot-tag, grow-bamboo, paint-or-die, back-to-rooms, race-pandas (.jpg). Alts: "Hatch a Dragon! game icon", "BRAINROT TAG! game icon", "Grow Bamboo For Pandas! game icon", "Paint or Die game icon", "Back To Rooms game icon", "Race Pandas! game icon".
 
 ## About me
-- Paragraph 1: "I'm a senior at the University of Detroit Mercy, finishing a B.S. in Computer Science alongside an M.S. in Software Engineering. I like building things people actually use: learning tools for students, an advising assistant for my university, and games played millions of times."
-- Paragraph 2: "Off the keyboard, I captain Detroit Mercy's D1 men's soccer team. Leading a locker room runs on the same things good engineering teams do: clear communication, owning the result, and showing up every day."
+- Paragraph (one, draft; Ryan will rewrite later): "I'm a senior at the University of Detroit Mercy, finishing a B.S. in Computer Science alongside an M.S. in Software Engineering, and I captain Detroit Mercy's D1 men's soccer team. I like building things people actually use: learning tools for students, an advising assistant for my university, and games played millions of times."
+- Right column: the portrait (ASCII smiley that reveals the soccer photo on hover/tap). The portrait no longer appears in the hero.
 - Facts (label → value):
   - Education → B.S. Computer Science + M.S. Software Engineering, University of Detroit Mercy
   - Graduating → Apr 2028 (B.S. Apr 2027, M.S. Apr 2028)
@@ -54,4 +61,4 @@ Do not invent facts. Anything not here is a `TODO_*` value.
   - Currently → Research assistant on Clevr AI
 
 ## Removed (do not render anywhere)
-"Looking for software engineering roles", the portrait "fig.01" caption, the big email address in the footer, the "Open to software engineering roles and internships." line, Robillion, Teaching Assistant role, education-as-a-role row, skills/languages/tools lists, GPA, course list, code/repo links, "built with" footer line, YouTube outside the Roblox project.
+the old hero list ("Senior at University of Detroit Mercy" as a bullet), the portrait "fig.01" caption, the big email address in the footer, the "Open to software engineering roles and internships." line, Robillion, Teaching Assistant role, education-as-a-role row, skills/languages/tools lists, GPA, course list, code/repo links, "built with" footer line, YouTube outside the Roblox project.

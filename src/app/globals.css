@@ -76,23 +76,31 @@ body {
   animation: node-pulse 2s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
 }
 
-/* Hero ASCII field: fade out at the bottom; on lg also dim it behind the text column. */
+/* Hero ASCII field: fade out at the bottom and dim a soft ellipse in the center, behind
+   the centered text block, so the name stays crisp and the waves live around the edges. */
 .ascii-field-mask {
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent);
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 calc(100% - 120px), transparent),
+    radial-gradient(ellipse closest-side at 50% 50%, rgb(0 0 0 / 0.22) 25%, #000 70%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000 calc(100% - 120px), transparent),
+    radial-gradient(ellipse closest-side at 50% 50%, rgb(0 0 0 / 0.22) 25%, #000 70%);
+  mask-composite: intersect;
 }
 
-@media (min-width: 1024px) {
-  .ascii-field-mask {
-    -webkit-mask-image:
-      linear-gradient(to bottom, #000 calc(100% - 120px), transparent),
-      linear-gradient(to right, rgb(0 0 0 / 0.18) 40%, #000 55%);
-    -webkit-mask-composite: source-in;
-    mask-image:
-      linear-gradient(to bottom, #000 calc(100% - 120px), transparent),
-      linear-gradient(to right, rgb(0 0 0 / 0.18) 40%, #000 55%);
-    mask-composite: intersect;
+/* Hero scroll cue: the chevron bobs gently. */
+@keyframes scroll-bob {
+  from {
+    transform: translateY(0);
   }
+  to {
+    transform: translateY(4px);
+  }
+}
+
+.scroll-bob {
+  animation: scroll-bob 1.2s ease-in-out infinite alternate;
 }
 
 /*
@@ -172,7 +180,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .cursor-blink,
-  .node-pulse {
+  .node-pulse,
+  .scroll-bob {
     animation: none;
   }
   .node-pulse {

@@ -45,7 +45,7 @@ async function copyText(text: string): Promise<boolean> {
  * label to "copied ✓" for 2 s and announces the copy politely. Both labels share one grid
  * cell, so the button keeps the width of the longer one and never reflows its neighbours.
  */
-export function CopyEmail({ variant }: { variant: "nav" | "footer" }) {
+export function CopyEmail() {
   const [copied, setCopied] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const timerRef = useRef(0);
@@ -61,22 +61,16 @@ export function CopyEmail({ variant }: { variant: "nav" | "footer" }) {
     timerRef.current = window.setTimeout(() => setCopied(false), COPIED_MS);
   };
 
-  const footer = variant === "footer";
-
   return (
     <>
       <button
         ref={buttonRef}
         type="button"
         onClick={onClick}
-        className={
-          footer
-            ? `${outlineButton} cursor-pointer gap-2 px-4 font-mono text-[14px]`
-            : "cursor-pointer font-mono text-signal hover:brightness-110"
-        }
+        className={`${outlineButton} cursor-pointer gap-2 px-4 font-mono text-[14px]`}
       >
-        {footer && <MailIcon size={16} />}
-        <span className={`grid ${footer ? "justify-items-start" : "justify-items-end"}`}>
+        <MailIcon size={16} />
+        <span className="grid justify-items-start">
           <span className={`[grid-area:1/1] ${copied ? "invisible" : ""}`}>{links.email}</span>
           <span className={`[grid-area:1/1] ${copied ? "text-signal" : "invisible"}`}>
             {copyEmail.copied}

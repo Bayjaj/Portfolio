@@ -25,7 +25,7 @@ export function Footer() {
         </h2>
         <ul className="mt-8 flex flex-wrap items-center gap-3">
           <li>
-            <CopyEmail variant="footer" />
+            <CopyEmail />
           </li>
           {social.map(({ href, label, Icon }) => (
             <li key={label}>

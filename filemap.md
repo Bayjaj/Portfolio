@@ -12,26 +12,26 @@
 - `postcss.config.mjs` — Tailwind v4 PostCSS plugin
 - `next-env.d.ts` — Next.js types (generated, gitignored)
 - `src/app/layout.tsx` — root layout: fonts (`--font-grotesk`, `--font-jetbrains`; mono falls back to metric-compatible Courier New), metadata (`metadataBase` from `NEXT_PUBLIC_SITE_URL`, OG/Twitter, robots), viewport `themeColor`
-- `src/app/globals.css` — design tokens + Tailwind `@theme`, base styles, `cursor-blink` / `node-pulse` keyframes, `.ascii-field-mask` (hero field fades), `.beam-card` (project hover beam, `@property --beam-angle`)
+- `src/app/globals.css` — design tokens + Tailwind `@theme`, base styles, `cursor-blink` / `node-pulse` keyframes, `.ascii-field-mask` (hero field: bottom fade + center ellipse dim), `.scroll-bob`, `.beam-card` (project hover beam, `@property --beam-angle`)
 - `src/app/page.tsx` — single page: Nav, main(Hero, Experience, Projects, About), Footer
 - `src/app/opengraph-image.tsx` — static 1200×630 share image (`next/og`, default font, ASCII texture band)
 - `src/app/twitter-image.tsx` — re-exports `opengraph-image`
 - `src/app/icon.tsx` / `src/app/apple-icon.tsx` — 32×32 favicon / 180×180 apple-touch icon (`IconMark`)
-- `src/content/site.ts` — typed site content (identity + hero line, experience, projects with media, about, `ui` interface copy incl. `ogTagline`), `isTodo` helper
+- `src/content/site.ts` — typed site content (identity + hero status/role/highlights, experience, projects with media, about, `ui` interface copy incl. `ogTagline`), `isTodo` helper
 - `src/components/` — UI sections (server components; motion lives in `ascii/`)
   - `Container.tsx` — max-width wrapper with gutters
   - `SectionHeader.tsx` — h2 (`DecodeText`) with signal period
   - `Chip.tsx` — `Chip` / `ChipList` stack chips
-  - `Portrait.tsx` — `<figure>` around `AsciiPortrait` (Hero: lg+ right column and <lg below the CTA; both lazy)
-  - `CopyEmail.tsx` — client: email copy-to-clipboard button (`nav` text / `footer` outline + mail icon variants, "copied ✓" + aria-live)
-  - `icons.tsx` — inline SVG glyphs: `GitHubIcon`, `LinkedInIcon`, `YouTubeIcon`, `DiscordIcon`, `MailIcon`
+  - `Portrait.tsx` — `<figure>` around `AsciiPortrait` (About right column; lazy)
+  - `CopyEmail.tsx` — client: footer email copy-to-clipboard button (outline + mail icon, "copied ✓" + aria-live)
+  - `icons.tsx` — inline SVG glyphs: `GitHubIcon`, `LinkedInIcon`, `YouTubeIcon`, `DiscordIcon`, `MailIcon`, `InstagramIcon`, `PinIcon`, `ChevronDownIcon`
   - `IconLink.tsx` — `outlineButton` class + 40×40 outline icon link (`aria-label`)
-  - `Nav.tsx` — skip link + sticky header nav (GitHub icon link)
-  - `Hero.tsx` — `#top`; `AsciiField` (slot `ascii-field`), `DecodeText` name, hero line, slot `ascii-portrait`
+  - `Nav.tsx` — skip link + sticky header nav (LinkedIn + GitHub icon links)
+  - `Hero.tsx` — `#top` centered: `AsciiField` (slot `ascii-field`), status pill + location, `DecodeText` name, role, highlights, actions (Projects / Experience / LinkedIn / GitHub / Instagram), scroll cue
   - `Experience.tsx` — `#work` vertical timeline (rail, nodes, segments, 44px company logo tiles, signal-square bullets)
   - `TimelineRail.tsx` — client: scroll-linked rail fill + node `data-passed` (rAF-throttled, IO-gated)
   - `Projects.tsx` — `#projects` full-width `.beam-card` cards (screenshot via next/image or Roblox icon collage, Visit button, YouTube icon button)
-  - `About.tsx` — `#about` paragraphs + facts list
+  - `About.tsx` — `#about` paragraph + 2×2 facts (left), `Portrait` slot `ascii-portrait` (right)
   - `Footer.tsx` — `#contact` heading (`DecodeText`), action row (`CopyEmail`, LinkedIn / GitHub / Discord icon links, resume), copyright
   - `IconMark.tsx` — `next/og` art shared by `icon.tsx` / `apple-icon.tsx` (ink square, "r" + signal "_")
 - `src/components/ascii/` — client motion components (reduced-motion static, pause off-screen/hidden tab)
@@ -40,6 +40,6 @@
   - `AsciiPortrait.tsx` — procedural ASCII smiley canvas (shimmer, blink) over next/image; one-way scan-line reveal on hover/focus/tap; renders the hint line
   - `DecodeText.tsx` — heading glyph-decode overlay (per-char, zero layout shift) + signal period
 - `public/` — static assets (portrait; `resume.pdf` goes here — see README)
-- `public/images/portrait.jpg` — hero portrait
+- `public/images/portrait.jpg` — About portrait
 - `public/images/logos/` — company logos for Experience (`udm.png`, `tirivelo.png`, `3dsg.png`, 160×160)
 - `public/images/projects/` — project screenshots (`clevr-ai.jpg`, `udm-advisor.jpg`) and `roblox/` game icons (512×512)

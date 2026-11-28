@@ -14,13 +14,20 @@ export type Picture = { src: string; width: number; height: number; alt: string 
 
 export type Identity = {
   name: string;
-  /** Hero line, shown as parts separated by signal dots. */
-  heroLine: string[];
+  /** Hero status pill. */
+  status: string;
+  location: string;
+  /** Shown under the name in the hero. */
+  role: string;
+  /** Hero highlights row, separated by signal squares. */
+  highlights: string[];
   github: string;
   email: string;
   linkedin: string;
   /** Footer only. */
   discord: string;
+  /** Hero only. */
+  instagram: string;
   resume: string;
   portrait: Picture;
 };
@@ -54,8 +61,8 @@ export type Project = {
 };
 
 export type About = {
-  paragraphs: string[];
-  /** Phrase inside the paragraphs that gets the subtle signal underline. */
+  paragraph: string;
+  /** Phrase inside the paragraph that gets the subtle signal underline. */
   highlight: string;
   facts: { label: string; value: string }[];
 };
@@ -66,13 +73,16 @@ export type UiCopy = {
   brand: string;
   titles: { work: string; projects: string; about: string; contact: string };
   nav: { work: string; projects: string; about: string };
-  /** Text links / buttons in the nav and footer. */
+  /** Resume text link (nav + footer) and the footer email button label. */
   links: { resume: string; email: string };
-  /** Accessible names of the brand icon links (nav + footer). */
-  social: { github: string; linkedin: string; discord: string };
+  /** Accessible names of the brand icon links (nav, hero, footer). */
+  social: { github: string; linkedin: string; discord: string; instagram: string };
   /** Primary project button. */
   visit: string;
-  cta: { projects: string };
+  /** Hero action buttons. */
+  cta: { projects: string; experience: string };
+  /** Hero scroll cue. */
+  scrollCue: string;
   /** Copy-to-clipboard email button. */
   copyEmail: { copied: string; announce: string };
   /** Accessible name of the focusable ASCII portrait frame. */
@@ -109,14 +119,15 @@ const roblox = (file: string, alt: string): Picture => ({
 export const site: SiteContent = {
   identity: {
     name: "Ryan Moody",
-    heroLine: [
-      "Senior at University of Detroit Mercy",
-      "D1 Soccer Captain",
-    ],
+    status: "Looking for work",
+    location: "Royal Oak, MI",
+    role: "Software Engineer",
+    highlights: ["D1 Soccer Captain", "Detroit Mercy", "Graduating 2028"],
     github: "https://github.com/Bayjaj",
     email: "rpmoody321@gmail.com",
     linkedin: "https://www.linkedin.com/in/ryan-moody321/",
     discord: "https://discordapp.com/users/337273125332844544",
+    instagram: "https://www.instagram.com/ryan_moody4/",
     resume: TODO_RESUME,
     portrait: {
       src: "/images/portrait.jpg",
@@ -136,9 +147,10 @@ export const site: SiteContent = {
     },
     nav: { work: "work", projects: "projects", about: "about" },
     links: { resume: "resume", email: "email" },
-    social: { github: "GitHub", linkedin: "LinkedIn", discord: "Discord" },
+    social: { github: "GitHub", linkedin: "LinkedIn", discord: "Discord", instagram: "Instagram" },
     visit: "Visit",
-    cta: { projects: "view projects" },
+    cta: { projects: "Projects", experience: "Experience" },
+    scrollCue: "scroll",
     copyEmail: {
       copied: "copied ✓",
       announce: "Email address copied to clipboard",
@@ -249,10 +261,8 @@ export const site: SiteContent = {
     },
   ],
   about: {
-    paragraphs: [
-      "I'm a senior at the University of Detroit Mercy, finishing a B.S. in Computer Science alongside an M.S. in Software Engineering. I like building things people actually use: learning tools for students, an advising assistant for my university, and games played millions of times.",
-      "Off the keyboard, I captain Detroit Mercy's D1 men's soccer team. Leading a locker room runs on the same things good engineering teams do: clear communication, owning the result, and showing up every day.",
-    ],
+    paragraph:
+      "I'm a senior at the University of Detroit Mercy, finishing a B.S. in Computer Science alongside an M.S. in Software Engineering, and I captain Detroit Mercy's D1 men's soccer team. I like building things people actually use: learning tools for students, an advising assistant for my university, and games played millions of times.",
     highlight: "D1 men's soccer team",
     facts: [
       {

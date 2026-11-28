@@ -1,7 +1,6 @@
 import { isTodo, site } from "@/content/site";
 import { Container } from "./Container";
-import { CopyEmail } from "./CopyEmail";
-import { GitHubIcon } from "./icons";
+import { GitHubIcon, LinkedInIcon } from "./icons";
 
 const { identity, ui } = site;
 
@@ -12,6 +11,11 @@ const sectionLinks = [
 ];
 
 const linkClass = "transition-colors hover:text-paper";
+
+const socials = [
+  { href: identity.linkedin, label: ui.social.linkedin, Icon: LinkedInIcon },
+  { href: identity.github, label: ui.social.github, Icon: GitHubIcon },
+];
 
 export function Nav() {
   return (
@@ -47,20 +51,19 @@ export function Nav() {
                   </a>
                 </li>
               )}
-              <li>
-                <a
-                  href={identity.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={ui.social.github}
-                  className={`${linkClass} flex items-center`}
-                >
-                  <GitHubIcon />
-                </a>
-              </li>
-              <li>
-                <CopyEmail variant="nav" />
-              </li>
+              {socials.map(({ href, label, Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className={`${linkClass} flex items-center`}
+                  >
+                    <Icon />
+                  </a>
+                </li>
+              ))}
             </ul>
           </nav>
         </Container>
