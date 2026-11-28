@@ -26,7 +26,7 @@ function ProjectCard({ project, wide }: { project: Project; wide: boolean }) {
         <AsciiAnimation
           frames={project.previewFrames}
           fps={project.previewFps}
-          className="overflow-hidden p-4 font-mono text-[11px] leading-[1.15] text-signal/80"
+          className="overflow-hidden p-4 font-mono text-[11px] leading-[1.15] text-signal"
         />
       </div>
       <div className="p-5 md:p-6">
