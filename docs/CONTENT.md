@@ -7,7 +7,9 @@ Do not invent facts. Anything not here is a `TODO_*` value.
 - Pitch: "Software engineer. I build AI tools for students, ship full-stack web apps, and make games played 5.3M+ times."
 - Meta: "CS + MS Software Engineering @ University of Detroit Mercy '27 · NCAA D1 soccer captain · Open to SWE roles"
 - GitHub: https://github.com/Bayjaj
-- Email: TODO_EMAIL · LinkedIn: TODO_LINKEDIN · Resume PDF: `public/resume.pdf` (TODO: unredacted file from Ryan)
+- Email: rpmoody321@gmail.com · LinkedIn: https://www.linkedin.com/in/ryan-moody321/
+- Resume PDF: TODO_RESUME (Ryan is preparing it). Until then, every "resume" link/button is hidden; when it exists it will be `public/resume.pdf`.
+- Portrait: `public/images/portrait.jpg` (1000x935, night-match photo: Ryan taking a corner kick for the Titans, #16). Alt text: "Ryan Moody taking a corner kick for Detroit Mercy".
 - YouTube (Roblox dev channel): https://www.youtube.com/@Yann4dev
 
 ## Education
@@ -18,10 +20,10 @@ Courses: Software Engineering, Data Structures and Algorithms, Database Systems,
 1. **Undergraduate Research Assistant** — University of Detroit Mercy · Feb 2026 – Present (current)
    - Building Clevr AI with faculty: a 2D + WebXR (Quest 3) platform that teaches programming concepts through puzzle levels, with AI-generated themes matched to each student's interests.
    - Stack: three.js, WebXR, React, Vite, Blockly, OpenAI API, Supabase.
-2. **Web Engineer Intern** — TODO_COMPANY_WEB · Sep 2025 – Dec 2025
+2. **Web Engineer Intern** — TiriVelo · Sep 2025 – Dec 2025
    - Built modular frontend architecture and reusable UI components with Next.js, React, TypeScript and Tailwind to speed up feature delivery.
    - Shipped in weekly Agile sprints; validated with Vercel preview deployments; tracked work in GitHub Projects.
-3. **IT Intern** — TODO_COMPANY_IT · May 2025 – Aug 2025
+3. **IT Intern** — 3-Dimensional Services Group · May 2025 – Aug 2025
    - Onboarded 50+ devices, configuring hardware and user security permissions.
    - Cleaned and standardized device inventory data with SQL to support future live databases.
 4. **Computer Science Teaching Assistant** — University of Detroit Mercy · Jan 2025 – May 2025
@@ -42,7 +44,7 @@ Courses: Software Engineering, Data Structures and Algorithms, Database Systems,
    - Approach: Next.js chat app over a PostgreSQL + pgvector catalog that is re-scraped daily; answers are grounded in degree requirements, prerequisites and offerings, explain their reasoning, and hand off to a human advisor when needed. Evaluated with a golden-question test suite.
    - Role: one of four engineers on the senior design team (client: Dean, University of Detroit Mercy), bi-weekly Scrum.
    - Stack: Next.js, TypeScript, PostgreSQL, pgvector, Drizzle, Zod, Vitest.
-   - Links: Code https://github.com/MGrygorkiv/Senior-Design-MJR-A · Live: TODO_ADVISOR_URL (omit button if TODO)
+   - Links: Code https://github.com/MGrygorkiv/Senior-Design-MJR-A · Demo video: TODO_ADVISOR_VIDEO (Ryan will record one; when present the card shows a "watch demo" button opening the video, otherwise only Code)
 3. **Roblox studio** — "Six multiplayer games, 5.37M+ total visits."
    - Highlights: Hatch a Dragon! (2.36M visits), BRAINROT TAG! (1.83M), Grow Bamboo For Pandas! (1.07M), Paint or Die (HSV paint-rarity system, collision-triggered painting, round-based gameplay).
    - Stack: Luau, Rojo, Wally, Git, Figma.
