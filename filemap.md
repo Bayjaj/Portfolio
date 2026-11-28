@@ -11,6 +11,7 @@
 - `eslint.config.mjs` — ESLint flat config (next core-web-vitals + typescript)
 - `postcss.config.mjs` — Tailwind v4 PostCSS plugin
 - `next-env.d.ts` — Next.js types (generated, gitignored)
+- `src/app/fonts/` — self-hosted Space Grotesk + JetBrains Mono woff2 (OFL-1.1, licenses alongside)
 - `src/app/layout.tsx` — root layout: fonts (`--font-grotesk`, `--font-jetbrains`; mono falls back to metric-compatible Courier New), metadata (`metadataBase` from `NEXT_PUBLIC_SITE_URL`, OG/Twitter, robots), viewport `themeColor`
 - `src/app/globals.css` — design tokens + Tailwind `@theme`, base styles, `cursor-blink` / `node-pulse` keyframes, `.ascii-field-mask` (hero field: bottom fade + center ellipse dim), `.scroll-bob`, `.beam-card` (project hover beam, `@property --beam-angle`)
 - `src/app/page.tsx` — single page: Nav, main(Hero, Experience, Projects, About), Footer
