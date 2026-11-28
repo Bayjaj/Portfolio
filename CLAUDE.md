@@ -6,6 +6,7 @@ Next.js 15 App Router · React 19 · TypeScript strict · Tailwind v4 · npm. Si
 - `npm run dev` — local dev at http://localhost:3000
 - `npm run build` — production build (must pass)
 - `npm run lint` — ESLint (must pass)
+- Verification builds while a dev server may be running: `NEXT_DIST_DIR=.next-check npm run build` then `NEXT_DIST_DIR=.next-check npx next start -p 3124` — never build into `.next` (it breaks the running dev server).
 
 ## Conventions
 - All copy, links and facts live in `src/content/site.ts`; components never hardcode copy. Facts come only from `docs/CONTENT.md` — never invent stats, dates or links.
