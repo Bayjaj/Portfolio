@@ -94,6 +94,8 @@ export type UiCopy = {
   contactLine: string;
   copyright: string;
   colophon: string;
+  /** Mono line on the Open Graph share image. */
+  ogTagline: string;
 };
 
 export type SiteContent = {
@@ -318,6 +320,7 @@ export const site: SiteContent = {
     contactLine: "Open to software engineering roles and internships.",
     copyright: "© 2026 Ryan Moody",
     colophon: "built with Next.js · ascii by hand",
+    ogTagline: "software engineer · ai tools · games played 5.3M+ times",
   },
   sections: {
     top: "01 / whoami",

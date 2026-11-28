@@ -1,5 +1,6 @@
 # File map
 
+- `README.md` — intro, run/build, editing content, resume + demo video, Vercel deploy
 - `CLAUDE.md` — agent rules, commands
 - `docs/SPEC.md` — design system, structure, definition of done
 - `docs/CONTENT.md` — all facts/copy source
@@ -10,22 +11,25 @@
 - `eslint.config.mjs` — ESLint flat config (next core-web-vitals + typescript)
 - `postcss.config.mjs` — Tailwind v4 PostCSS plugin
 - `next-env.d.ts` — Next.js types (generated, gitignored)
-- `src/app/layout.tsx` — root layout: fonts (`--font-sans`, `--font-mono`), metadata
+- `src/app/layout.tsx` — root layout: fonts (`--font-grotesk`, `--font-jetbrains`; mono falls back to metric-compatible Courier New), metadata (`metadataBase` from `NEXT_PUBLIC_SITE_URL`, OG/Twitter, robots), viewport `themeColor`
 - `src/app/globals.css` — design tokens + Tailwind `@theme`, base styles, `cursor-blink` keyframes, `.ascii-field-mask` (hero field fades)
 - `src/app/page.tsx` — single page: Nav, main(Hero, Experience, Projects, About), Footer
-- `src/app/favicon.ico` — favicon (Next default)
-- `src/content/site.ts` — typed site content (facts, `ui` interface copy, project preview art + `previewFrames` generators), `isTodo` / `liveLinks` helpers
+- `src/app/opengraph-image.tsx` — static 1200×630 share image (`next/og`, default font, ASCII texture band)
+- `src/app/twitter-image.tsx` — re-exports `opengraph-image`
+- `src/app/icon.tsx` / `src/app/apple-icon.tsx` — 32×32 favicon / 180×180 apple-touch icon (`IconMark`)
+- `src/content/site.ts` — typed site content (facts, `ui` interface copy incl. `ogTagline`, project preview art + `previewFrames` generators), `isTodo` / `liveLinks` helpers
 - `src/components/` — UI sections (server components; motion lives in `ascii/`)
   - `Container.tsx` — max-width wrapper with gutters
   - `SectionHeader.tsx` — mono command label + h2 (`DecodeText`) with signal period
   - `Chip.tsx` — `Chip` / `ChipList` stack chips
-  - `Portrait.tsx` — `AsciiPortrait` frame + caption with pointer-type hint (Hero lg+, About <lg)
+  - `Portrait.tsx` — `AsciiPortrait` frame + caption with pointer-type hint (Hero lg+ with `fetchPriority="high"`, About <lg; both lazy)
   - `Nav.tsx` — skip link + sticky header nav
   - `Hero.tsx` — `#top`; `AsciiField` (slot `ascii-field`), `DecodeText` name, slot `ascii-portrait`
   - `Experience.tsx` — `#work` git-log timeline + education row
   - `Projects.tsx` — `#projects` cards (slot `ascii-preview` → `AsciiAnimation`) + "also" row
   - `About.tsx` — `#about` leadership, skills, portrait / slot `ascii-ball` → `AsciiBall`
   - `Footer.tsx` — `#contact` heading (`DecodeText`), links, copyright
+  - `IconMark.tsx` — `next/og` art shared by `icon.tsx` / `apple-icon.tsx` (ink square, "r" + signal "_")
 - `src/components/ascii/` — client motion components (reduced-motion static, pause off-screen/hidden tab)
   - `motion.ts` — `useReducedMotion`, `runVisibleLoop` (fps-throttled rAF gated by IO + visibility), `observeSize`, token/font helpers, `RAMP`
   - `AsciiField.tsx` — hero canvas field (glyph atlas, pointer glow, boot sweep)
@@ -33,5 +37,5 @@
   - `DecodeText.tsx` — heading glyph-decode overlay (per-char, zero layout shift) + signal period
   - `AsciiAnimation.tsx` — `<pre>` that cycles authored frames while in view
   - `AsciiBall.tsx` — procedural rotating ASCII soccer ball (`<pre>`)
-- `public/` — static assets (resume.pdf, portrait)
+- `public/` — static assets (portrait; `resume.pdf` goes here — see README)
 - `public/images/portrait.jpg` — hero portrait

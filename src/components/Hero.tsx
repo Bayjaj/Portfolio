@@ -44,8 +44,10 @@ export function Hero() {
             </div>
           </div>
           <div className="hidden lg:col-span-5 lg:block">
+            {/* lg+ only: lazy, so below lg (display: none) it is never fetched; on lg it is
+                the LCP element, hence high fetch priority instead of a global preload. */}
             <div data-slot="ascii-portrait">
-              <Portrait priority sizes="40vw" />
+              <Portrait fetchPriority="high" sizes="(min-width: 1120px) 420px, (min-width: 1024px) 38vw, 1px" />
             </div>
           </div>
         </div>

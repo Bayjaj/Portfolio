@@ -1,11 +1,11 @@
 import { site } from "@/content/site";
 import { AsciiPortrait } from "./ascii/AsciiPortrait";
 
-export function Portrait({ priority = false, sizes }: { priority?: boolean; sizes: string }) {
+export function Portrait({ fetchPriority, sizes }: { fetchPriority?: "high"; sizes: string }) {
   const { portraitCaption, portraitHint } = site.ui;
   return (
     <figure>
-      <AsciiPortrait priority={priority} sizes={sizes} />
+      <AsciiPortrait fetchPriority={fetchPriority} sizes={sizes} />
       <figcaption className="mt-3 font-mono text-[11px] text-mute">
         {/* Solid ink plate so the hero field never runs behind the caption; the negative
             margins cancel the padding, so the text stays exactly where it was. */}

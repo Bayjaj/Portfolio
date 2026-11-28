@@ -25,6 +25,13 @@ const TONE = { blank: 0, dim: 1, muted: 2, paper: 3, signal: 4 } as const;
 /** Cell classes. */
 const KIND = { background: 0, turf: 1, subject: 2, red: 3 } as const;
 const DARK_MAX = 28; // max channel below this = night sky / unlit background
+/**
+ * 1×1 transparent GIF used as the image placeholder: looks the same as no placeholder,
+ * but stops next/image's dev-only "LCP image without priority" warning. The hero
+ * portrait is the desktop LCP yet deliberately lazy, so phones (where it is hidden)
+ * never download it.
+ */
+const CLEAR_PLACEHOLDER = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
 /** Percentile of a numeric array (copy is sorted). */
 function percentile(values: Float32Array, p: number): number {
@@ -216,7 +223,14 @@ function imageLoaded(img: HTMLImageElement): Promise<void> {
  * renders it as ASCII. Hover / keyboard focus / tap sweeps a scan line that clips the
  * canvas away to reveal the photo.
  */
-export function AsciiPortrait({ priority = false, sizes }: { priority?: boolean; sizes: string }) {
+export function AsciiPortrait({
+  fetchPriority,
+  sizes,
+}: {
+  /** Raises the fetch priority without preloading; the image itself stays lazy. */
+  fetchPriority?: "high";
+  sizes: string;
+}) {
   const { portrait } = site.identity;
   const frameRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -424,7 +438,8 @@ export function AsciiPortrait({ priority = false, sizes }: { priority?: boolean;
         height={portrait.height}
         alt={portrait.alt}
         sizes={sizes}
-        priority={priority}
+        fetchPriority={fetchPriority}
+        placeholder={CLEAR_PLACEHOLDER}
         className="h-auto w-full"
       />
       <canvas
