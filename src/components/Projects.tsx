@@ -1,4 +1,5 @@
 import { liveLinks, site, type Project } from "@/content/site";
+import { AsciiAnimation } from "./ascii/AsciiAnimation";
 import { ChipList } from "./Chip";
 import { Container } from "./Container";
 import { SectionHeader } from "./SectionHeader";
@@ -22,9 +23,11 @@ function ProjectCard({ project, wide }: { project: Project; wide: boolean }) {
           wide ? "md:h-auto md:min-h-[180px] md:border-b-0 md:border-r" : ""
         }`}
       >
-        <pre className="overflow-hidden p-4 font-mono text-[11px] leading-[1.15] text-signal/80">
-          {project.preview}
-        </pre>
+        <AsciiAnimation
+          frames={project.previewFrames}
+          fps={project.previewFps}
+          className="overflow-hidden p-4 font-mono text-[11px] leading-[1.15] text-signal/80"
+        />
       </div>
       <div className="p-5 md:p-6">
         <div className="flex flex-wrap items-center gap-3">

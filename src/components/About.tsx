@@ -1,10 +1,11 @@
 import { site } from "@/content/site";
+import { AsciiBall } from "./ascii/AsciiBall";
 import { ChipList } from "./Chip";
 import { Container } from "./Container";
 import { Portrait } from "./Portrait";
 import { SectionHeader } from "./SectionHeader";
 
-const { leadership, skills, ui, sections, art } = site;
+const { leadership, skills, ui, sections } = site;
 
 const skillRows = [
   { label: ui.skills.languages, items: skills.languages },
@@ -44,7 +45,7 @@ export function About() {
               aria-hidden
               className="hidden h-[220px] items-center justify-center lg:flex"
             >
-              <pre className="font-mono text-[13px] leading-[1.15] text-paper">{art.ball}</pre>
+              <AsciiBall className="font-mono text-[13px] leading-[1.15] text-paper" />
             </div>
           </div>
         </div>

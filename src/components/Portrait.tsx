@@ -1,23 +1,18 @@
-import Image from "next/image";
 import { site } from "@/content/site";
+import { AsciiPortrait } from "./ascii/AsciiPortrait";
 
 export function Portrait({ priority = false, sizes }: { priority?: boolean; sizes: string }) {
-  const { portrait } = site.identity;
+  const { portraitCaption, portraitHint } = site.ui;
   return (
     <figure>
-      <div className="overflow-hidden rounded-[8px] border border-line-2">
-        <Image
-          src={portrait.src}
-          width={portrait.width}
-          height={portrait.height}
-          alt={portrait.alt}
-          sizes={sizes}
-          priority={priority}
-          className="h-auto w-full"
-        />
-      </div>
+      <AsciiPortrait priority={priority} sizes={sizes} />
       <figcaption className="mt-3 font-mono text-[11px] text-mute">
-        {site.ui.portraitCaption}
+        {portraitCaption}
+        <span aria-hidden>
+          {" · "}
+          <span className="pointer-coarse:hidden">{portraitHint.fine}</span>
+          <span className="hidden pointer-coarse:inline">{portraitHint.coarse}</span>
+        </span>
       </figcaption>
     </figure>
   );

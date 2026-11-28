@@ -11,20 +11,27 @@
 - `postcss.config.mjs` — Tailwind v4 PostCSS plugin
 - `next-env.d.ts` — Next.js types (generated, gitignored)
 - `src/app/layout.tsx` — root layout: fonts (`--font-sans`, `--font-mono`), metadata
-- `src/app/globals.css` — design tokens + Tailwind `@theme`, base styles, `cursor-blink` keyframes
+- `src/app/globals.css` — design tokens + Tailwind `@theme`, base styles, `cursor-blink` keyframes, `.ascii-field-mask` (hero field fades)
 - `src/app/page.tsx` — single page: Nav, main(Hero, Experience, Projects, About), Footer
 - `src/app/favicon.ico` — favicon (Next default)
-- `src/content/site.ts` — typed site content (facts, `ui` interface copy, ASCII art), `isTodo` / `liveLinks` helpers
-- `src/components/` — UI sections (server components)
+- `src/content/site.ts` — typed site content (facts, `ui` interface copy, project preview art + `previewFrames` generators), `isTodo` / `liveLinks` helpers
+- `src/components/` — UI sections (server components; motion lives in `ascii/`)
   - `Container.tsx` — max-width wrapper with gutters
-  - `SectionHeader.tsx` — mono command label + h2 with signal period
+  - `SectionHeader.tsx` — mono command label + h2 (`DecodeText`) with signal period
   - `Chip.tsx` — `Chip` / `ChipList` stack chips
-  - `Portrait.tsx` — framed portrait image + caption (Hero lg+, About <lg)
+  - `Portrait.tsx` — `AsciiPortrait` frame + caption with pointer-type hint (Hero lg+, About <lg)
   - `Nav.tsx` — skip link + sticky header nav
-  - `Hero.tsx` — `#top`; slots `ascii-field`, `ascii-portrait`
+  - `Hero.tsx` — `#top`; `AsciiField` (slot `ascii-field`), `DecodeText` name, slot `ascii-portrait`
   - `Experience.tsx` — `#work` git-log timeline + education row
-  - `Projects.tsx` — `#projects` cards (slot `ascii-preview`) + "also" row
-  - `About.tsx` — `#about` leadership, skills, portrait / slot `ascii-ball`
-  - `Footer.tsx` — `#contact` heading, links, copyright
+  - `Projects.tsx` — `#projects` cards (slot `ascii-preview` → `AsciiAnimation`) + "also" row
+  - `About.tsx` — `#about` leadership, skills, portrait / slot `ascii-ball` → `AsciiBall`
+  - `Footer.tsx` — `#contact` heading (`DecodeText`), links, copyright
+- `src/components/ascii/` — client motion components (reduced-motion static, pause off-screen/hidden tab)
+  - `motion.ts` — `useReducedMotion`, `runVisibleLoop` (fps-throttled rAF gated by IO + visibility), `observeSize`, token/font helpers, `RAMP`
+  - `AsciiField.tsx` — hero canvas field (glyph atlas, pointer glow, boot sweep)
+  - `AsciiPortrait.tsx` — next/image + ASCII canvas overlay, shimmer, scan-line reveal on hover/focus/tap
+  - `DecodeText.tsx` — heading glyph-decode overlay (per-char, zero layout shift) + signal period
+  - `AsciiAnimation.tsx` — `<pre>` that cycles authored frames while in view
+  - `AsciiBall.tsx` — procedural rotating ASCII soccer ball (`<pre>`)
 - `public/` — static assets (resume.pdf, portrait)
 - `public/images/portrait.jpg` — hero portrait

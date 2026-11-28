@@ -1,4 +1,5 @@
 import { isTodo, site } from "@/content/site";
+import { DecodeText } from "./ascii/DecodeText";
 import { Container } from "./Container";
 
 const { identity, ui, sections } = site;
@@ -20,8 +21,7 @@ export function Footer() {
           id="contact-title"
           className="mt-4 text-[clamp(40px,8vw,104px)] font-medium leading-[0.95] tracking-[-0.03em]"
         >
-          {ui.titles.contact}
-          <span className="text-signal">.</span>
+          <DecodeText text={ui.titles.contact} />
         </h2>
         <p className="mt-6 text-paper-2">{ui.contactLine}</p>
         <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 font-mono text-lg">

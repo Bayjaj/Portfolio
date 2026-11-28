@@ -49,6 +49,9 @@ export type Project = {
   metric?: string;
   /** Hand-authored decorative ASCII art for the preview panel. */
   preview: string;
+  /** Animation frames for the preview panel; frame 0 is `preview`. All frames share line count and widths. */
+  previewFrames: string[];
+  previewFps: number;
 };
 
 export type AlsoEntry = {
@@ -79,6 +82,10 @@ export type UiCopy = {
   links: { resume: string; github: string; email: string; linkedin: string; youtube: string };
   cta: { projects: string; resume: string; email: string };
   portraitCaption: string;
+  /** Accessible name of the focusable ASCII portrait frame. */
+  portraitLabel: string;
+  /** Caption hint for the ASCII portrait, by primary pointer type. */
+  portraitHint: { fine: string; coarse: string };
   now: string;
   gpa: string;
   projectFields: { problem: string; approach: string; role: string };
@@ -92,8 +99,6 @@ export type UiCopy = {
 export type SiteContent = {
   identity: Identity;
   ui: UiCopy;
-  /** Decorative ASCII art (not facts). */
-  art: { ball: string };
   sections: {
     top: string;
     work: string;
@@ -122,6 +127,148 @@ export function liveLinks(links: Link[]): Link[] {
 function ascii(s: TemplateStringsArray): string {
   return s.raw[0].replace(/^\n|\n$/g, "");
 }
+
+// Decorative ASCII art for the project preview panels (not facts).
+
+/** Pads frames to one shared line count and line width, so cycling them never reflows. */
+function normalizeFrames(frames: string[]): string[] {
+  const split = frames.map((f) => f.split("\n"));
+  const rows = Math.max(...split.map((lines) => lines.length));
+  const width = Math.max(...split.flat().map((l) => l.length));
+  return split.map((lines) =>
+    Array.from({ length: rows }, (_, i) => (lines[i] ?? "").padEnd(width)).join("\n"),
+  );
+}
+
+const clevrPreview = ascii`
++---+---+---+---+---+---+
+| > | . | # | . | . | * |
++---+---+---+---+---+---+
+| . | . | # | . | # | . |
++---+---+---+---+---+---+
+| . | . | . | . | # | . |
++---+---+---+---+---+---+
+   [o_o]   move() turn()
+   /|_|\   loop(3) { .. }
+`;
+
+const advisorPreview = ascii`
+you>   what should I take next
+       semester?
+
+tommy> CSSE 4952 + 2 electives ▌
+
+
+[catalog synced 06:00]
+`;
+
+const robloxPreview = ascii`
+          __     __
+         /  \___/  \
+        |  o     o  |~~
+         \   vvv   /
+       __/'-.___.-'\__
+      /  /|       |\  \
+[##][##][##][##][##][##][##]
+[##][##][##][##][##][##][##]
+`;
+
+/** Clevr AI: the robot (arrow = heading) walks around the walls to the goal `*`. */
+function makeClevrFrames(): string[] {
+  const walls = ["..#..*", "..#.#.", "....#."];
+  const path: [number, number, string][] = [
+    [0, 0, ">"],
+    [0, 1, "v"],
+    [1, 1, "v"],
+    [2, 1, ">"],
+    [2, 2, ">"],
+    [2, 3, "^"],
+    [1, 3, "^"],
+    [0, 3, ">"],
+    [0, 4, ">"],
+    [0, 5, ">"],
+  ];
+  const border = "+---+---+---+---+---+---+";
+  return path.map(([row, col, heading], step) => {
+    const grid = walls.map((cells, r) =>
+      `| ${Array.from(cells, (cell, c) => (r === row && c === col ? heading : cell)).join(" | ")} |`,
+    );
+    const face = step === path.length - 1 ? "[^_^]" : "[o_o]";
+    return [
+      border,
+      grid[0],
+      border,
+      grid[1],
+      border,
+      grid[2],
+      border,
+      `   ${face}   move() turn()`,
+      "   /|_|\\   loop(3) { .. }",
+    ].join("\n");
+  });
+}
+
+/** AI Academic Advisor: typewriter loop (12fps). Frame 0 is the finished exchange. */
+function makeAdvisorFrames(): string[] {
+  const you = "you>   ";
+  const q1 = "what should I take next";
+  const q2 = "semester?";
+  const tommy = "tommy> ";
+  const answer = "CSSE 4952 + 2 electives";
+  const synced = "[catalog synced 06:00]";
+  const frame = (l1: string, l2: string, reply: string, sync: boolean) =>
+    [l1, l2, "", reply, "", "", sync ? synced : ""].join("\n");
+  const full = (cursor: boolean) =>
+    frame(you + q1, "       " + q2, `${tommy}${answer} ${cursor ? "▌" : " "}`, true);
+  const frames: string[] = [];
+  const push = (f: string, n = 1) => {
+    for (let i = 0; i < n; i++) frames.push(f);
+  };
+  // Hold the finished exchange with a blinking cursor (~3 s).
+  for (let i = 0; i < 36; i++) push(full(Math.floor(i / 6) % 2 === 0));
+  push(frame("", "", "", false), 6);
+  for (let i = 0; i <= q1.length; i++) push(frame(you + q1.slice(0, i), "", "", false));
+  for (let i = 1; i <= q2.length; i++) push(frame(you + q1, "       " + q2.slice(0, i), "", false));
+  // tommy "thinks", then types the answer.
+  for (let i = 0; i < 12; i++) {
+    push(frame(you + q1, "       " + q2, i < 4 ? "" : `${tommy} ${(i >> 2) % 2 ? "▌" : " "}`, false));
+  }
+  for (let i = 1; i <= answer.length; i++) {
+    push(frame(you + q1, "       " + q2, `${tommy}${answer.slice(0, i)} ▌`, false));
+  }
+  push(frame(you + q1, "       " + q2, `${tommy}${answer} ▌`, false), 4);
+  return frames;
+}
+
+/** Roblox: the dragon flaps and blinks, its tail wags, a highlight runs along the blocks. */
+function makeRobloxFrames(): string[] {
+  const poses = [
+    { up: false, eyes: "o", tail: "~~", shine: -1 },
+    { up: true, eyes: "o", tail: "~-", shine: 1 },
+    { up: false, eyes: "o", tail: "-~", shine: 3 },
+    { up: true, eyes: "o", tail: "~-", shine: 5 },
+    { up: false, eyes: "-", tail: "~~", shine: -1 },
+    { up: false, eyes: "o", tail: "-~", shine: -1 },
+  ];
+  const blocks = (shine: number) =>
+    Array.from({ length: 7 }, (_, i) => (i === shine ? "[==]" : "[##]")).join("");
+  return poses.map(({ up, eyes, tail, shine }) =>
+    [
+      "          __     __",
+      "         /  \\___/  \\",
+      `        |  ${eyes}     ${eyes}  |${tail}`,
+      "         \\   vvv   /",
+      up ? "     \\___/'-.___.-'\\___/" : "       __/'-.___.-'\\__",
+      up ? "         /|       |\\" : "      /  /|       |\\  \\",
+      blocks(shine),
+      blocks(shine < 0 ? -1 : shine + 1),
+    ].join("\n"),
+  );
+}
+
+const clevrFrames = normalizeFrames(makeClevrFrames());
+const advisorFrames = normalizeFrames(makeAdvisorFrames());
+const robloxFrames = normalizeFrames(makeRobloxFrames());
 
 export const site: SiteContent = {
   identity: {
@@ -161,6 +308,8 @@ export const site: SiteContent = {
     },
     cta: { projects: "view projects", resume: "download resume", email: "email me" },
     portraitCaption: "fig.01 — corner kick, #16",
+    portraitLabel: "ASCII portrait — hover, focus or tap to reveal the photo",
+    portraitHint: { fine: "hover to decode", coarse: "tap to decode" },
     now: "now",
     gpa: "GPA",
     projectFields: { problem: "problem", approach: "approach", role: "role" },
@@ -169,19 +318,6 @@ export const site: SiteContent = {
     contactLine: "Open to software engineering roles and internships.",
     copyright: "© 2026 Ryan Moody",
     colophon: "built with Next.js · ascii by hand",
-  },
-  art: {
-    ball: ascii`
-        _.-'''''-._
-      .'  \  _  /  '.
-     /  __/ / \ \__  \
-    |  /  \_\_/_/  \  |
-    |--\  /     \  /--|
-    |   >-<     >-<   |
-     \ /   \___/   \ /
-      '._  /   \  _.'
-         '-.....-'
-`,
   },
   sections: {
     top: "01 / whoami",
@@ -263,17 +399,9 @@ export const site: SiteContent = {
         { label: "Live (2D)", href: "https://educational-games-virid.vercel.app/" },
         { label: "Code", href: "https://github.com/hussein-almohseni/Clevr-AI" },
       ],
-      preview: ascii`
-+---+---+---+---+---+---+
-| > | . | # | . | . | * |
-+---+---+---+---+---+---+
-| . | . | # | . | # | . |
-+---+---+---+---+---+---+
-| . | . | . | . | # | . |
-+---+---+---+---+---+---+
-   [o_o]   move() turn()
-   /|_|\   loop(3) { .. }
-`,
+      preview: clevrPreview,
+      previewFrames: clevrFrames,
+      previewFps: 4,
     },
     {
       title: "AI Academic Advisor",
@@ -289,15 +417,9 @@ export const site: SiteContent = {
         { label: "Code", href: "https://github.com/MGrygorkiv/Senior-Design-MJR-A" },
         { label: "Watch demo", href: TODO_ADVISOR_VIDEO },
       ],
-      preview: ascii`
-you>   what should I take next
-       semester?
-
-tommy> CSSE 4952 + 2 electives ▌
-
-
-[catalog synced 06:00]
-`,
+      preview: advisorPreview,
+      previewFrames: advisorFrames,
+      previewFps: 12,
     },
     {
       title: "Roblox studio",
@@ -314,16 +436,9 @@ tommy> CSSE 4952 + 2 electives ▌
         { label: "YouTube", href: "https://www.youtube.com/@Yann4dev" },
       ],
       metric: "5.37M+ total visits",
-      preview: ascii`
-          __     __
-         /  \___/  \
-        |  o     o  |~~
-         \   vvv   /
-       __/'-.___.-'\__
-      /  /|       |\  \
-[##][##][##][##][##][##][##]
-[##][##][##][##][##][##][##]
-`,
+      preview: robloxPreview,
+      previewFrames: robloxFrames,
+      previewFps: 3,
     },
   ],
   also: [

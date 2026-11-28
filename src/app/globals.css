@@ -60,6 +60,25 @@ body {
   animation: blink 1s steps(1, end) infinite;
 }
 
+/* Hero ASCII field: fade out at the bottom; on lg also dim it behind the text column. */
+.ascii-field-mask {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent);
+}
+
+@media (min-width: 1024px) {
+  .ascii-field-mask {
+    -webkit-mask-image:
+      linear-gradient(to bottom, #000 calc(100% - 120px), transparent),
+      linear-gradient(to right, rgb(0 0 0 / 0.18) 40%, #000 55%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, #000 calc(100% - 120px), transparent),
+      linear-gradient(to right, rgb(0 0 0 / 0.18) 40%, #000 55%);
+    mask-composite: intersect;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cursor-blink {
     animation: none;
