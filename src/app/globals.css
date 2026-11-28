@@ -22,14 +22,14 @@
   --color-mute: var(--mute);
   --color-ascii-dim: var(--ascii-dim);
   --color-signal: var(--signal);
-  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, monospace;
+  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 body {
   background: var(--ink);
   color: var(--paper);
-  font-family: var(--font-sans);
+  font-family: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

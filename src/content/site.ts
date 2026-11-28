@@ -155,7 +155,7 @@ export const site: SiteContent = {
         "Built modular frontend architecture and reusable UI components with Next.js, React, TypeScript and Tailwind to speed up feature delivery.",
         "Shipped in weekly Agile sprints; validated with Vercel preview deployments; tracked work in GitHub Projects.",
       ],
-      stack: [],
+      stack: ["Next.js", "React", "TypeScript", "Tailwind", "Vercel"],
     },
     {
       role: "IT Intern",
@@ -166,7 +166,7 @@ export const site: SiteContent = {
         "Onboarded 50+ devices, configuring hardware and user security permissions.",
         "Cleaned and standardized device inventory data with SQL to support future live databases.",
       ],
-      stack: [],
+      stack: ["SQL"],
     },
     {
       role: "Computer Science Teaching Assistant",
@@ -176,7 +176,7 @@ export const site: SiteContent = {
       bullets: [
         "Code-reviewed and graded C++ projects for 40+ students; live project evaluations helped 95% meet requirements.",
       ],
-      stack: [],
+      stack: ["C++"],
     },
   ],
   projects: [
