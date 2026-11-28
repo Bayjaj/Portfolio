@@ -2,10 +2,10 @@
 
 Status legend: [ ] pending · [x] accepted
 
-## 1. Scaffold — Light · deps: none · [ ]
+## 1. Scaffold — Light · deps: none · [x]
 Create the Next.js 15 App Router app in the repo root (TypeScript strict, Tailwind v4, ESLint, `src/` dir, `@/*` alias, npm). Remove boilerplate pages/assets. Add `next/font` Space Grotesk + JetBrains Mono in `src/app/layout.tsx`, design tokens from SPEC "Design system" in `src/app/globals.css` (`@theme`), body = ink bg / paper text. Create `src/content/site.ts` with typed data for every fact in `docs/CONTENT.md` (types: `Experience`, `Project`, `Link`, etc.; TODO values kept as `TODO_*` strings plus an `isTodo()` helper). `page.tsx` renders a plain placeholder listing section ids. Verify: `npm run build` + `npm run lint` clean.
 
-## 2. Shell + static sections — Medium · deps: 1 · [ ]
+## 2. Shell + static sections — Medium · deps: 1 · [x]
 Build `Nav` (sticky), `SectionHeader` (mono command label + heading with signal period), `Experience`, `Projects` (cards with ASCII preview slot that takes a static `<pre>` string for now), `About` (soccer strip), `Footer` (contact) per SPEC "Page structure", all reading from `site.ts`. Responsive to 360px. Skip link, focus styles, landmarks. Hero gets a static placeholder layout (text + CTAs) with an empty slot for the canvas and portrait. Verify: build/lint; screenshot at 1440 and 375 widths.
 
 ## 3. Motion + ASCII engine — Careful · deps: 2 · [ ]
