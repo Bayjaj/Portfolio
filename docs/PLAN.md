@@ -1,0 +1,15 @@
+# Plan
+
+Status legend: [ ] pending · [x] accepted
+
+## 1. Scaffold — Light · deps: none · [ ]
+Create the Next.js 15 App Router app in the repo root (TypeScript strict, Tailwind v4, ESLint, `src/` dir, `@/*` alias, npm). Remove boilerplate pages/assets. Add `next/font` Space Grotesk + JetBrains Mono in `src/app/layout.tsx`, design tokens from SPEC "Design system" in `src/app/globals.css` (`@theme`), body = ink bg / paper text. Create `src/content/site.ts` with typed data for every fact in `docs/CONTENT.md` (types: `Experience`, `Project`, `Link`, etc.; TODO values kept as `TODO_*` strings plus an `isTodo()` helper). `page.tsx` renders a plain placeholder listing section ids. Verify: `npm run build` + `npm run lint` clean.
+
+## 2. Shell + static sections — Medium · deps: 1 · [ ]
+Build `Nav` (sticky), `SectionHeader` (mono command label + heading with signal period), `Experience`, `Projects` (cards with ASCII preview slot that takes a static `<pre>` string for now), `About` (soccer strip), `Footer` (contact) per SPEC "Page structure", all reading from `site.ts`. Responsive to 360px. Skip link, focus styles, landmarks. Hero gets a static placeholder layout (text + CTAs) with an empty slot for the canvas and portrait. Verify: build/lint; screenshot at 1440 and 375 widths.
+
+## 3. Motion + ASCII engine — Careful · deps: 2 · [ ]
+`AsciiField` (hero canvas, pointer-reactive, DPR-aware, pauses off-screen and on hidden tab, static frame under reduced motion, no layout shift), `AsciiPortrait` (image → ASCII via offscreen canvas sampling, cross-fades to the real image on hover/focus/tap; works with a placeholder image until the real photo exists), `DecodeText` (glyph-settle entrance, once, real text always in DOM for a11y), animated ASCII previews for project cards and the soccer ball. Verify: build/lint; 60fps-ish on desktop (no long tasks > 50 ms in Performance trace), reduced-motion static.
+
+## 4. Polish + ship checks — Medium · deps: 3 · [ ]
+Metadata (title, description, OG image via `opengraph-image.tsx` in the ASCII style, favicon), `public/resume.pdf` slot, Lighthouse mobile ≥ 95 all categories, fix any a11y/contrast findings, no horizontal scroll at 360px, README with run/deploy instructions. Verify: Lighthouse report numbers in the handback.
