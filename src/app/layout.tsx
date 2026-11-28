@@ -24,7 +24,7 @@ const title = "Ryan Moody — Software Engineer";
 const description = [site.identity.role, ...site.identity.highlights].join(" · ");
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://ryan-moody.vercel.app"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://moody-ryan-portfolio.vercel.app"),
   title,
   description,
   robots: { index: true, follow: true },

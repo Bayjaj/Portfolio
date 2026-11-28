@@ -38,7 +38,7 @@ In `src/content/site.ts`, find the "AI Academic Advisor" project and replace the
 1. Push the repo to GitHub and import it at vercel.com → **Add New… → Project**. The Next.js framework preset is detected automatically; no build settings need changing.
 2. In the project's **Settings → Environment Variables**, set `NEXT_PUBLIC_SITE_URL` to the final domain (e.g. `https://ryanmoody.dev`), then redeploy.
 
-`NEXT_PUBLIC_SITE_URL` is used as `metadataBase`, so Open Graph / Twitter image URLs are absolute. If it is unset, the site falls back to `https://ryan-moody.vercel.app`, which is a **placeholder** domain — set the variable before sharing links.
+`NEXT_PUBLIC_SITE_URL` is used as `metadataBase`, so Open Graph / Twitter image URLs are absolute. If it is unset, the site falls back to `https://moody-ryan-portfolio.vercel.app`, the live production address.
 
 ## Notes
 
