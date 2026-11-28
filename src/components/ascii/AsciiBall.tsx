@@ -8,8 +8,9 @@ const ROWS = 14;
 const FPS = 20;
 const SPIN = 0.6; // rad/s
 const PATCH_COS = Math.cos(0.36); // patch if angular distance to a vertex < 0.36 rad
+const PATCH_CORE_COS = Math.cos(0.36 * 0.62); // inner part of a patch (drawn blank)
 const START_ANGLE = 0.35; // a static pose where several patches face the viewer
-const AMBIENT = 3; // darkest body char index
+const AMBIENT = 0.35; // light floor so the whole disc is always filled
 
 function normalize(v: [number, number, number]): [number, number, number] {
   const l = Math.hypot(v[0], v[1], v[2]);
@@ -39,6 +40,7 @@ const NX = new Float32Array(COLS * ROWS);
 const NY = new Float32Array(COLS * ROWS);
 const NZ = new Float32Array(COLS * ROWS);
 const SHADE = new Int8Array(COLS * ROWS);
+const RIM = new Uint8Array(COLS * ROWS); // outermost ring: never blank, keeps the outline round
 for (let r = 0; r < ROWS; r++) {
   for (let c = 0; c < COLS; c++) {
     const i = r * COLS + c;
@@ -55,8 +57,10 @@ for (let r = 0; r < ROWS; r++) {
     NY[i] = y;
     NZ[i] = z;
     const lambert = Math.max(0, x * LIGHT[0] + y * LIGHT[1] + z * LIGHT[2]);
-    // Ambient floor ("-") so the shadow side still reads as part of the ball.
-    SHADE[i] = AMBIENT + Math.round(lambert * (RAMP.length - 1 - AMBIENT));
+    const light = AMBIENT + (1 - AMBIENT) * lambert;
+    // White panels: "=" in shadow up to "@" in full light.
+    SHADE[i] = Math.round(2 + light * (RAMP.length - 3));
+    RIM[i] = d2 > 0.78 ? 1 : 0;
   }
 }
 
@@ -92,8 +96,11 @@ function renderBall(angle: number): string {
         const d = bx * VERTS[v] + by * VERTS[v + 1] + bz * VERTS[v + 2];
         if (d > best) best = d;
       }
-      // Patches use the darkest chars: blank where lit (reads as holes), dots in shadow (keeps the rim).
-      line[c] = best > PATCH_COS ? (shade >= 5 ? " " : ".") : RAMP[shade];
+      // Black patches: blank core ringed by "." / ":", so pentagons read against the
+      // lit panels; on the rim the core is ":" so the outline stays a clean circle.
+      if (best > PATCH_CORE_COS) line[c] = RIM[i] ? ":" : " ";
+      else if (best > PATCH_COS) line[c] = shade >= 6 ? ":" : ".";
+      else line[c] = RAMP[shade];
     }
     out[r] = line.join("");
   }
