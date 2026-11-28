@@ -47,7 +47,7 @@ export type Project = {
   stack: string[];
   links: Link[];
   metric?: string;
-  /** Hand-authored ASCII art for the preview panel (filled in a later task). */
+  /** Hand-authored decorative ASCII art for the preview panel. */
   preview: string;
 };
 
@@ -69,8 +69,31 @@ export type Leadership = {
   description: string;
 };
 
+/** Interface copy: labels, headings, buttons. Arrows (↗ ↓) are added by components. */
+export type UiCopy = {
+  skipLink: string;
+  brand: string;
+  heroLabel: string;
+  titles: { work: string; projects: string; about: string; contact: string };
+  nav: { work: string; projects: string; about: string };
+  links: { resume: string; github: string; email: string; linkedin: string; youtube: string };
+  cta: { projects: string; resume: string; email: string };
+  portraitCaption: string;
+  now: string;
+  gpa: string;
+  projectFields: { problem: string; approach: string; role: string };
+  also: string;
+  skills: { label: string; languages: string; tools: string };
+  contactLine: string;
+  copyright: string;
+  colophon: string;
+};
+
 export type SiteContent = {
   identity: Identity;
+  ui: UiCopy;
+  /** Decorative ASCII art (not facts). */
+  art: { ball: string };
   sections: {
     top: string;
     work: string;
@@ -95,6 +118,11 @@ export function liveLinks(links: Link[]): Link[] {
   return links.filter((l) => !isTodo(l.href));
 }
 
+/** Tag for ASCII art: keeps backslashes literal and drops the wrapping newlines. */
+function ascii(s: TemplateStringsArray): string {
+  return s.raw[0].replace(/^\n|\n$/g, "");
+}
+
 export const site: SiteContent = {
   identity: {
     name: "Ryan Moody",
@@ -112,6 +140,48 @@ export const site: SiteContent = {
       height: 935,
       alt: "Ryan Moody taking a corner kick for Detroit Mercy",
     },
+  },
+  ui: {
+    skipLink: "Skip to content",
+    brand: "ryan.moody",
+    heroLabel: "> whoami",
+    titles: {
+      work: "Experience",
+      projects: "Selected work",
+      about: "Off the keyboard",
+      contact: "Let's build something",
+    },
+    nav: { work: "work", projects: "projects", about: "about" },
+    links: {
+      resume: "resume",
+      github: "github",
+      email: "email",
+      linkedin: "linkedin",
+      youtube: "youtube",
+    },
+    cta: { projects: "view projects", resume: "download resume", email: "email me" },
+    portraitCaption: "fig.01 — corner kick, #16",
+    now: "now",
+    gpa: "GPA",
+    projectFields: { problem: "problem", approach: "approach", role: "role" },
+    also: "also /",
+    skills: { label: "skills", languages: "languages", tools: "tools" },
+    contactLine: "Open to software engineering roles and internships.",
+    copyright: "© 2026 Ryan Moody",
+    colophon: "built with Next.js · ascii by hand",
+  },
+  art: {
+    ball: ascii`
+        _.-'''''-._
+      .'  \  _  /  '.
+     /  __/ / \ \__  \
+    |  /  \_\_/_/  \  |
+    |--\  /     \  /--|
+    |   >-<     >-<   |
+     \ /   \___/   \ /
+      '._  /   \  _.'
+         '-.....-'
+`,
   },
   sections: {
     top: "01 / whoami",
@@ -193,7 +263,17 @@ export const site: SiteContent = {
         { label: "Live (2D)", href: "https://educational-games-virid.vercel.app/" },
         { label: "Code", href: "https://github.com/hussein-almohseni/Clevr-AI" },
       ],
-      preview: "",
+      preview: ascii`
++---+---+---+---+---+---+
+| > | . | # | . | . | * |
++---+---+---+---+---+---+
+| . | . | # | . | # | . |
++---+---+---+---+---+---+
+| . | . | . | . | # | . |
++---+---+---+---+---+---+
+   [o_o]   move() turn()
+   /|_|\   loop(3) { .. }
+`,
     },
     {
       title: "AI Academic Advisor",
@@ -209,7 +289,15 @@ export const site: SiteContent = {
         { label: "Code", href: "https://github.com/MGrygorkiv/Senior-Design-MJR-A" },
         { label: "Watch demo", href: TODO_ADVISOR_VIDEO },
       ],
-      preview: "",
+      preview: ascii`
+you>   what should I take next
+       semester?
+
+tommy> CSSE 4952 + 2 electives ▌
+
+
+[catalog synced 06:00]
+`,
     },
     {
       title: "Roblox studio",
@@ -226,7 +314,16 @@ export const site: SiteContent = {
         { label: "YouTube", href: "https://www.youtube.com/@Yann4dev" },
       ],
       metric: "5.37M+ total visits",
-      preview: "",
+      preview: ascii`
+          __     __
+         /  \___/  \
+        |  o     o  |~~
+         \   vvv   /
+       __/'-.___.-'\__
+      /  /|       |\  \
+[##][##][##][##][##][##][##]
+[##][##][##][##][##][##][##]
+`,
     },
   ],
   also: [

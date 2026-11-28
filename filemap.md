@@ -11,10 +11,20 @@
 - `postcss.config.mjs` — Tailwind v4 PostCSS plugin
 - `next-env.d.ts` — Next.js types (generated, gitignored)
 - `src/app/layout.tsx` — root layout: fonts (`--font-sans`, `--font-mono`), metadata
-- `src/app/globals.css` — design tokens + Tailwind `@theme`, base styles
-- `src/app/page.tsx` — single page with section anchors (top, work, projects, about, contact)
+- `src/app/globals.css` — design tokens + Tailwind `@theme`, base styles, `cursor-blink` keyframes
+- `src/app/page.tsx` — single page: Nav, main(Hero, Experience, Projects, About), Footer
 - `src/app/favicon.ico` — favicon (Next default)
-- `src/content/site.ts` — typed site content, `isTodo` / `liveLinks` helpers
-- `src/components/` — (task 2+) UI sections and ASCII components
+- `src/content/site.ts` — typed site content (facts, `ui` interface copy, ASCII art), `isTodo` / `liveLinks` helpers
+- `src/components/` — UI sections (server components)
+  - `Container.tsx` — max-width wrapper with gutters
+  - `SectionHeader.tsx` — mono command label + h2 with signal period
+  - `Chip.tsx` — `Chip` / `ChipList` stack chips
+  - `Portrait.tsx` — framed portrait image + caption (Hero lg+, About <lg)
+  - `Nav.tsx` — skip link + sticky header nav
+  - `Hero.tsx` — `#top`; slots `ascii-field`, `ascii-portrait`
+  - `Experience.tsx` — `#work` git-log timeline + education row
+  - `Projects.tsx` — `#projects` cards (slot `ascii-preview`) + "also" row
+  - `About.tsx` — `#about` leadership, skills, portrait / slot `ascii-ball`
+  - `Footer.tsx` — `#contact` heading, links, copyright
 - `public/` — static assets (resume.pdf, portrait)
 - `public/images/portrait.jpg` — hero portrait
