@@ -1,0 +1,263 @@
+// Single source of copy. Facts come verbatim from docs/CONTENT.md.
+
+export const TODO_RESUME = "TODO_RESUME";
+export const TODO_ADVISOR_VIDEO = "TODO_ADVISOR_VIDEO";
+
+export type Link = {
+  label: string;
+  href: string;
+};
+
+export type Identity = {
+  name: string;
+  pitch: string;
+  meta: string;
+  github: string;
+  email: string;
+  linkedin: string;
+  resume: string;
+  youtube: string;
+  portrait: { src: string; width: number; height: number; alt: string };
+};
+
+export type Education = {
+  school: string;
+  degree: string;
+  expected: string;
+  gpa: string;
+  courses: string[];
+};
+
+export type Experience = {
+  role: string;
+  org: string;
+  dates: string;
+  current: boolean;
+  bullets: string[];
+  stack: string[];
+};
+
+export type Project = {
+  title: string;
+  pitch: string;
+  problem?: string;
+  approach?: string;
+  role?: string;
+  highlights?: string[];
+  stack: string[];
+  links: Link[];
+  metric?: string;
+  /** Hand-authored ASCII art for the preview panel (filled in a later task). */
+  preview: string;
+};
+
+export type AlsoEntry = {
+  title: string;
+  description: string;
+  tagline: string;
+};
+
+export type Skills = {
+  languages: string[];
+  tools: string[];
+};
+
+export type Leadership = {
+  title: string;
+  org: string;
+  dates: string;
+  description: string;
+};
+
+export type SiteContent = {
+  identity: Identity;
+  sections: {
+    top: string;
+    work: string;
+    projects: string;
+    about: string;
+    contact: string;
+  };
+  education: Education;
+  experience: Experience[];
+  projects: Project[];
+  also: AlsoEntry[];
+  skills: Skills;
+  leadership: Leadership;
+};
+
+export function isTodo(v: string): boolean {
+  return v.startsWith("TODO_");
+}
+
+/** Drops links whose href is a TODO placeholder. */
+export function liveLinks(links: Link[]): Link[] {
+  return links.filter((l) => !isTodo(l.href));
+}
+
+export const site: SiteContent = {
+  identity: {
+    name: "Ryan Moody",
+    pitch:
+      "Software engineer. I build AI tools for students, ship full-stack web apps, and make games played 5.3M+ times.",
+    meta: "CS + MS Software Engineering @ University of Detroit Mercy '27 · NCAA D1 soccer captain · Open to SWE roles",
+    github: "https://github.com/Bayjaj",
+    email: "rpmoody321@gmail.com",
+    linkedin: "https://www.linkedin.com/in/ryan-moody321/",
+    resume: TODO_RESUME,
+    youtube: "https://www.youtube.com/@Yann4dev",
+    portrait: {
+      src: "/images/portrait.jpg",
+      width: 1000,
+      height: 935,
+      alt: "Ryan Moody taking a corner kick for Detroit Mercy",
+    },
+  },
+  sections: {
+    top: "01 / whoami",
+    work: "02 / git log --experience",
+    projects: "03 / ls ./projects",
+    about: "04 / off-the-keyboard",
+    contact: "05 / contact",
+  },
+  education: {
+    school: "University of Detroit Mercy",
+    degree: "B.S. Computer Science + M.S. Software Engineering",
+    expected: "Apr 2027",
+    gpa: "3.60",
+    courses: [
+      "Software Engineering",
+      "Data Structures and Algorithms",
+      "Database Systems",
+      "Data Mining",
+      "C++",
+      "Web Technology",
+      "Mobile App Development",
+    ],
+  },
+  experience: [
+    {
+      role: "Undergraduate Research Assistant",
+      org: "University of Detroit Mercy",
+      dates: "Feb 2026 – Present",
+      current: true,
+      bullets: [
+        "Building Clevr AI with faculty: a 2D + WebXR (Quest 3) platform that teaches programming concepts through puzzle levels, with AI-generated themes matched to each student's interests.",
+      ],
+      stack: ["three.js", "WebXR", "React", "Vite", "Blockly", "OpenAI API", "Supabase"],
+    },
+    {
+      role: "Web Engineer Intern",
+      org: "TiriVelo",
+      dates: "Sep 2025 – Dec 2025",
+      current: false,
+      bullets: [
+        "Built modular frontend architecture and reusable UI components with Next.js, React, TypeScript and Tailwind to speed up feature delivery.",
+        "Shipped in weekly Agile sprints; validated with Vercel preview deployments; tracked work in GitHub Projects.",
+      ],
+      stack: [],
+    },
+    {
+      role: "IT Intern",
+      org: "3-Dimensional Services Group",
+      dates: "May 2025 – Aug 2025",
+      current: false,
+      bullets: [
+        "Onboarded 50+ devices, configuring hardware and user security permissions.",
+        "Cleaned and standardized device inventory data with SQL to support future live databases.",
+      ],
+      stack: [],
+    },
+    {
+      role: "Computer Science Teaching Assistant",
+      org: "University of Detroit Mercy",
+      dates: "Jan 2025 – May 2025",
+      current: false,
+      bullets: [
+        "Code-reviewed and graded C++ projects for 40+ students; live project evaluations helped 95% meet requirements.",
+      ],
+      stack: [],
+    },
+  ],
+  projects: [
+    {
+      title: "Clevr AI",
+      pitch: "Learn to code by playing, in 2D or VR, in a world themed around what you love.",
+      problem:
+        "Intro programming concepts (sequence, conditionals, loops) feel abstract to new students.",
+      approach:
+        "Grid puzzle levels solved by hand, then automated with block code; an AI generates the visual theme from a student's interests; full WebXR mode on Quest 3 with a robot-automation tabletop view.",
+      role: "Research assistant with faculty, Feb 2026 – present.",
+      stack: ["three.js", "WebXR", "React", "Vite", "Blockly", "OpenAI", "Supabase"],
+      links: [
+        { label: "Live (2D)", href: "https://educational-games-virid.vercel.app/" },
+        { label: "Code", href: "https://github.com/hussein-almohseni/Clevr-AI" },
+      ],
+      preview: "",
+    },
+    {
+      title: "AI Academic Advisor",
+      pitch:
+        "A chatbot that answers 'what should I take next semester?' from real, always-current university data.",
+      problem:
+        "Students wait on advisors for questions the catalog already answers, and the catalog changes.",
+      approach:
+        "Next.js chat app over a PostgreSQL + pgvector catalog that is re-scraped daily; answers are grounded in degree requirements, prerequisites and offerings, explain their reasoning, and hand off to a human advisor when needed. Evaluated with a golden-question test suite.",
+      role: "One of four engineers on the senior design team (client: Dean, University of Detroit Mercy), bi-weekly Scrum.",
+      stack: ["Next.js", "TypeScript", "PostgreSQL", "pgvector", "Drizzle", "Zod", "Vitest"],
+      links: [
+        { label: "Code", href: "https://github.com/MGrygorkiv/Senior-Design-MJR-A" },
+        { label: "Watch demo", href: TODO_ADVISOR_VIDEO },
+      ],
+      preview: "",
+    },
+    {
+      title: "Roblox studio",
+      pitch: "Six multiplayer games, 5.37M+ total visits.",
+      highlights: [
+        "Hatch a Dragon! (2.36M visits)",
+        "BRAINROT TAG! (1.83M)",
+        "Grow Bamboo For Pandas! (1.07M)",
+        "Paint or Die (HSV paint-rarity system, collision-triggered painting, round-based gameplay)",
+      ],
+      stack: ["Luau", "Rojo", "Wally", "Git", "Figma"],
+      links: [
+        { label: "Studio site", href: "https://yanns-studios.vercel.app/" },
+        { label: "YouTube", href: "https://www.youtube.com/@Yann4dev" },
+      ],
+      metric: "5.37M+ total visits",
+      preview: "",
+    },
+  ],
+  also: [
+    {
+      title: "Robillion",
+      description:
+        "Rewards platform (PHP, Vue 3) integrating ad walls and APIs to track task completion without sensitive data; 100,000+ registered users. Grew its community to 125,000+ YouTube subscribers and an 11,000+ member Discord.",
+      tagline: "The project that got me into software engineering.",
+    },
+  ],
+  skills: {
+    languages: ["TypeScript", "JavaScript", "Python", "C++", "Java", "Lua/Luau", "PHP", "SQL"],
+    tools: [
+      "React",
+      "Next.js",
+      "Tailwind",
+      "three.js",
+      "PostgreSQL",
+      "Supabase",
+      "Vercel",
+      "Git",
+      "Postman",
+      "Rojo",
+      "Figma",
+    ],
+  },
+  leadership: {
+    title: "NCAA Division I Men's Soccer — Team captain",
+    org: "University of Detroit Mercy",
+    dates: "Aug 2023 – Present",
+    description:
+      "Selected for the leadership council, guiding tactical decisions and player support on and off the field.",
+  },
+};

@@ -6,3 +6,10 @@ out/
 !.env.example
 *.tsbuildinfo
 next-env.d.ts
+.pnp
+.pnp.*
+/coverage
+/build
+.DS_Store
+*.pem
+npm-debug.log*
