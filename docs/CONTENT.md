@@ -52,7 +52,7 @@ Do not invent facts. Anything not here is a `TODO_*` value.
    - Collage images (square, 512x512) in `public/images/projects/roblox/`: hatch-a-dragon, brainrot-tag, grow-bamboo, paint-or-die, back-to-rooms, race-pandas (.jpg). Alts: "Hatch a Dragon! game icon", "BRAINROT TAG! game icon", "Grow Bamboo For Pandas! game icon", "Paint or Die game icon", "Back To Rooms game icon", "Race Pandas! game icon".
 
 ## About me
-- Paragraph (one, draft; Ryan will rewrite later): "I'm a senior at the University of Detroit Mercy, finishing a B.S. in Computer Science alongside an M.S. in Software Engineering, and I captain Detroit Mercy's D1 men's soccer team. I like building things people actually use: learning tools for students, an advising assistant for my university, and games played millions of times."
+- Paragraph (one): "CS and Software Engineering student at Detroit Mercy and captain of our D1 men's soccer team. I love building projects with real use cases that make a difference for others, whether that's a game, a learning tool, or a product for my university. Game development has been a big focus of mine, but it's far from the only thing I build. Through being a teaching assistant, developing learning games for students, and creating educational YouTube content, I've discovered that I love teaching and inspiring others. I'm a hungry learner who loves keeping up with where technology is headed, and I'm always ready to dive into something new."
 - Right column: the portrait (ASCII smiley that reveals the soccer photo on hover/tap). The portrait no longer appears in the hero.
 - Facts (label → value):
   - Education → B.S. Computer Science + M.S. Software Engineering, University of Detroit Mercy
@@ -61,4 +61,4 @@ Do not invent facts. Anything not here is a `TODO_*` value.
   - Currently → Research assistant on Clevr AI
 
 ## Removed (do not render anywhere)
-the old hero list ("Senior at University of Detroit Mercy" as a bullet), the portrait "fig.01" caption, the big email address in the footer, the "Open to software engineering roles and internships." line, Teaching Assistant role, education-as-a-role row, skills/languages/tools lists, GPA, course list, code/repo links, "built with" footer line, YouTube outside the Roblox project.
+the old hero list ("Senior at University of Detroit Mercy" as a bullet), the portrait "fig.01" caption, the big email address in the footer, the "Open to software engineering roles and internships." line, Teaching Assistant role as an experience entry (mentioning it in the About paragraph is fine), education-as-a-role row, skills/languages/tools lists, GPA, course list, code/repo links, "built with" footer line, YouTube outside the Roblox project.
