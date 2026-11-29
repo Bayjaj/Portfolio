@@ -61,4 +61,4 @@ Do not invent facts. Anything not here is a `TODO_*` value.
   - Currently → Research assistant on Clevr AI
 
 ## Removed (do not render anywhere)
-the old hero list ("Senior at University of Detroit Mercy" as a bullet), the portrait "fig.01" caption, the big email address in the footer, the "Open to software engineering roles and internships." line, Robillion, Teaching Assistant role, education-as-a-role row, skills/languages/tools lists, GPA, course list, code/repo links, "built with" footer line, YouTube outside the Roblox project.
+the old hero list ("Senior at University of Detroit Mercy" as a bullet), the portrait "fig.01" caption, the big email address in the footer, the "Open to software engineering roles and internships." line, Teaching Assistant role, education-as-a-role row, skills/languages/tools lists, GPA, course list, code/repo links, "built with" footer line, YouTube outside the Roblox project.

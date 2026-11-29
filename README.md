@@ -1,46 +1,41 @@
-# Ryan Moody — portfolio
+# Ryan Moody: Personal Portfolio
 
-Single-page portfolio for Ryan Moody, software engineer: experience, selected projects and contact, styled as a dark terminal page with hand-built ASCII motion (a pointer-reactive hero field, an ASCII smiley that reveals the portrait photo, a scroll-linked experience timeline). All animation respects `prefers-reduced-motion` and pauses off-screen.
+Source for my personal portfolio site. I'm a software engineer finishing a B.S. in Computer Science (2027) and an M.S. in Software Engineering (2028) at the University of Detroit Mercy, where I also captain the NCAA Division I men's soccer team.
 
-## Stack
+**Live site:** [moody-ryan-portfolio.vercel.app](https://moody-ryan-portfolio.vercel.app)
 
-Next.js 15 (App Router) · React 19 · TypeScript (strict) · Tailwind CSS v4 · `next/font` (Space Grotesk, JetBrains Mono) · `next/og` for the share image and icons. No other runtime dependencies.
+## What's on the site
 
-## Run it
+- **Experience:** undergraduate research on Clevr AI, a web engineering internship at TiriVelo, and an IT internship at 3-Dimensional Services Group
+- **Projects:**
+  - [Clevr AI](https://educational-games-virid.vercel.app/): teaches programming fundamentals through puzzle games themed by AI around each student's interests, in the browser or in VR
+  - [AI Academic Advisor](https://www.udmadvisor.com/): answers students' degree-planning questions from university course data that is refreshed daily
+  - [Roblox games](https://yanns-studios.vercel.app/): six multiplayer games with over 5 million combined visits ([source](https://github.com/Bayjaj/Yanns-Studios))
+- **About and contact:** a short bio plus links to LinkedIn and GitHub
+
+## How it's built
+
+A single page designed as a dark terminal, with motion drawn by hand in ASCII:
+
+- a hero background that reacts to the pointer
+- an ASCII smiley that reveals the portrait photo
+- an experience timeline that follows the scroll
+
+All animation respects `prefers-reduced-motion` and pauses when off-screen. The text stays real text, so the page works with screen readers.
+
+**Stack:** Next.js 15 (App Router) · React 19 · TypeScript (strict) · Tailwind CSS v4 · `next/font` · `next/og` for the share image and icons. There are no other runtime dependencies.
+
+## Run locally
 
 ```bash
 npm install
 npm run dev     # http://localhost:3000
 npm run build   # production build
-npm run start   # serve the production build
 npm run lint
 ```
 
-## Edit content
+All copy, links and facts live in `src/content/site.ts`, and components never hardcode copy. Any value starting with `TODO_` is hidden on the page until it's replaced with a real value.
 
-- All copy, links and facts live in `src/content/site.ts`. Components never hardcode copy.
-- `docs/CONTENT.md` is the source of truth for facts — change it first, then mirror the change in `site.ts`.
-- Any value starting with `TODO_` renders nothing (the link or button is hidden) until it is replaced with a real value.
+## Contact
 
-### Add the resume
-
-1. Drop the PDF at `public/resume.pdf`.
-2. In `src/content/site.ts`, set `identity.resume` to `"/resume.pdf"` (replacing `TODO_RESUME`).
-
-That is all: the nav "resume ↓" link and the footer "resume ↓" link appear automatically once the value is no longer a `TODO_`.
-
-### Add the AI Advisor demo video
-
-In `src/content/site.ts`, find the "AI Academic Advisor" project and replace the `TODO_ADVISOR_VIDEO` href of its `secondary` "Watch demo" link with the video URL — either an unlisted YouTube link (`https://youtu.be/...`) or a file you put in `public/` (e.g. `public/advisor-demo.mp4` → `"/advisor-demo.mp4"`). The "Watch demo ↗" link appears on the card once it is set.
-
-## Deploy (Vercel)
-
-1. Push the repo to GitHub and import it at vercel.com → **Add New… → Project**. The Next.js framework preset is detected automatically; no build settings need changing.
-2. In the project's **Settings → Environment Variables**, set `NEXT_PUBLIC_SITE_URL` to the final domain (e.g. `https://ryanmoody.dev`), then redeploy.
-
-`NEXT_PUBLIC_SITE_URL` is used as `metadataBase`, so Open Graph / Twitter image URLs are absolute. If it is unset, the site falls back to `https://moody-ryan-portfolio.vercel.app`, the live production address.
-
-## Notes
-
-- The share image (`src/app/opengraph-image.tsx`, reused by `twitter-image.tsx`) and the icons (`icon.tsx`, `apple-icon.tsx`) are generated at build time with `next/og` and its bundled default font, so the build never fetches a font for them.
-- Building on Windows, Next.js 15.5 does not emit the `<link rel="preload">` tags for `next/font` files (its font-manifest plugin only matches `/` paths). Builds on Linux, including Vercel, preload the fonts normally.
+[LinkedIn](https://www.linkedin.com/in/ryan-moody321/) · [GitHub](https://github.com/Bayjaj)

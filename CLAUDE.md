@@ -14,7 +14,7 @@ Next.js 15 App Router · React 19 · TypeScript strict · Tailwind v4 · npm. Si
 - Colors only via the tokens in `src/app/globals.css` (`--ink`, `--paper`, `--signal`, …). `--signal` is the only accent.
 - Every animation must respect `prefers-reduced-motion`, pause off-screen, and keep real text in the DOM (decorative ASCII is `aria-hidden`).
 - No new runtime dependencies without a brief that allows it.
-- Never link or name the Robillion YouTube channel.
+- Only show projects listed in `docs/CONTENT.md`; never add others.
 
 ## Docs
 - `docs/SPEC.md` — design system, page structure, definition of done
