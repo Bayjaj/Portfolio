@@ -9,8 +9,8 @@ Do not invent facts. Anything not here is a `TODO_*` value.
   - Location: "Royal Oak, MI"
   - Role (under the name): "Software Engineer"
   - Highlights row: "Detroit Mercy" · "Graduating April 2028" · "D1 Soccer Captain"
-  - Actions: "Projects" (#projects, primary) · "Experience" (#work, outline) · icon links LinkedIn, GitHub, Instagram
-- Instagram: https://www.instagram.com/ryan_moody4/ (hero and footer)
+  - Actions: "Projects" (#projects, primary) · "Experience" (#work, outline) · icon links LinkedIn, GitHub
+- Instagram: https://www.instagram.com/ryan_moody4/ (footer only)
 - No age anywhere.
 - Discord: https://discordapp.com/users/337273125332844544 (footer only)
 - GitHub: https://github.com/Bayjaj
@@ -54,7 +54,7 @@ Do not invent facts. Anything not here is a `TODO_*` value.
    - Collage images (square, 512x512) in `public/images/projects/roblox/`: hatch-a-dragon, brainrot-tag, grow-bamboo, paint-or-die, back-to-rooms, race-pandas (.jpg). Alts: "Hatch a Dragon! game icon", "BRAINROT TAG! game icon", "Grow Bamboo For Pandas! game icon", "Paint or Die game icon", "Back To Rooms game icon", "Race Pandas! game icon".
 
 ## About me
-- Paragraph (one): "CS and Software Engineering student at Detroit Mercy and captain of our D1 men's soccer team. I love building projects with real use cases that make a difference for others, whether that's a game, a learning tool, or a product for my university. Game development has been a big focus of mine, but it's far from the only thing I build. Through being a teaching assistant, developing learning games for students, and creating educational YouTube content, I've discovered that I love teaching and inspiring others. I'm a hungry learner who loves keeping up with where technology is headed, and I'm always ready to dive into something new."
+- Paragraph (one): "I'm a CS and Software Engineering student at Detroit Mercy and the captain of our D1 men's soccer team. I love building projects with real use cases that make a difference for others, whether that's a game, a learning tool, or a product for my university. Game development has been a big focus of mine, but it's far from the only thing I build. Through being a teaching assistant, developing learning games for students, and creating educational YouTube content, I've discovered that I love teaching and inspiring others. I'm a hungry learner who loves keeping up with where technology is headed, and I'm always ready to dive into something new."
 - Right column: the portrait (ASCII smiley that reveals the soccer photo on hover/tap). The portrait no longer appears in the hero.
 - Facts (label → value):
   - Education → B.S. Computer Science + M.S. Software Engineering, University of Detroit Mercy

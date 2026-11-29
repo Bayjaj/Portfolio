@@ -264,7 +264,7 @@ export const site: SiteContent = {
   ],
   about: {
     paragraph:
-      "CS and Software Engineering student at Detroit Mercy and captain of our D1 men's soccer team. I love building projects with real use cases that make a difference for others, whether that's a game, a learning tool, or a product for my university. Game development has been a big focus of mine, but it's far from the only thing I build. Through being a teaching assistant, developing learning games for students, and creating educational YouTube content, I've discovered that I love teaching and inspiring others. I'm a hungry learner who loves keeping up with where technology is headed, and I'm always ready to dive into something new.",
+      "I'm a CS and Software Engineering student at Detroit Mercy and the captain of our D1 men's soccer team. I love building projects with real use cases that make a difference for others, whether that's a game, a learning tool, or a product for my university. Game development has been a big focus of mine, but it's far from the only thing I build. Through being a teaching assistant, developing learning games for students, and creating educational YouTube content, I've discovered that I love teaching and inspiring others. I'm a hungry learner who loves keeping up with where technology is headed, and I'm always ready to dive into something new.",
     highlight: "D1 men's soccer team",
     facts: [
       {

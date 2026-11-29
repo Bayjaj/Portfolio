@@ -2,7 +2,7 @@ import { site } from "@/content/site";
 import { AsciiField } from "./ascii/AsciiField";
 import { DecodeText } from "./ascii/DecodeText";
 import { Container } from "./Container";
-import { ChevronDownIcon, GitHubIcon, InstagramIcon, LinkedInIcon, PinIcon } from "./icons";
+import { ChevronDownIcon, GitHubIcon, LinkedInIcon, PinIcon } from "./icons";
 import { IconLink, outlineButton } from "./IconLink";
 
 const { identity, ui } = site;
@@ -10,7 +10,6 @@ const { identity, ui } = site;
 const socials = [
   { href: identity.linkedin, label: ui.social.linkedin, Icon: LinkedInIcon },
   { href: identity.github, label: ui.social.github, Icon: GitHubIcon },
-  { href: identity.instagram, label: ui.social.instagram, Icon: InstagramIcon },
 ];
 
 const square = <span aria-hidden className="inline-block h-1.5 w-1.5 shrink-0 bg-signal" />;
