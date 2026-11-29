@@ -8,7 +8,7 @@ Do not invent facts. Anything not here is a `TODO_*` value.
   - Status pill: "Looking for work"
   - Location: "Royal Oak, MI"
   - Role (under the name): "Software Engineer"
-  - Highlights row: "D1 Soccer Captain" · "Detroit Mercy" · "Graduating 2028"
+  - Highlights row: "Detroit Mercy" · "Graduating April 2028" · "D1 Soccer Captain"
   - Actions: "Projects" (#projects, primary) · "Experience" (#work, outline) · icon links LinkedIn, GitHub, Instagram
 - Instagram: https://www.instagram.com/ryan_moody4/ (hero only)
 - No age anywhere.
@@ -21,7 +21,9 @@ Do not invent facts. Anything not here is a `TODO_*` value.
 
 ## Experience (newest first) — exactly these three
 1. **Undergraduate Research Assistant** — University of Detroit Mercy (logo `public/images/logos/udm.png`) · Feb 2026 – Present (current)
-   - Building Clevr AI with faculty: a 2D + VR platform that teaches programming through puzzle games themed by AI around each student's interests.
+   - Co-develop Clevr AI, a browser and VR platform built with React, three.js, and WebXR that teaches programming fundamentals through games with AI-generated themes based on each student's interests.
+   - Collaborate with faculty in an Agile workflow, planning and reviewing progress in weekly scrum meetings.
+   - Conduct user studies with novice programmers, running pre- and post-tests and logging in-game data to measure learning gains.
    - Stack: three.js, WebXR, React, Blockly, OpenAI API, Supabase
 2. **Web Engineer Intern** — TiriVelo (logo `public/images/logos/tirivelo.png`) · Sep 2025 – Dec 2025
    - Built modular frontend architecture and reusable UI components with Next.js, React, TypeScript and Tailwind to speed up feature delivery.
