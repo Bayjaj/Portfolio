@@ -10,7 +10,7 @@ Do not invent facts. Anything not here is a `TODO_*` value.
   - Role (under the name): "Software Engineer"
   - Highlights row: "Detroit Mercy" · "Graduating April 2028" · "D1 Soccer Captain"
   - Actions: "Projects" (#projects, primary) · "Experience" (#work, outline) · icon links LinkedIn, GitHub, Instagram
-- Instagram: https://www.instagram.com/ryan_moody4/ (hero only)
+- Instagram: https://www.instagram.com/ryan_moody4/ (hero and footer)
 - No age anywhere.
 - Discord: https://discordapp.com/users/337273125332844544 (footer only)
 - GitHub: https://github.com/Bayjaj

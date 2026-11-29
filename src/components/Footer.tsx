@@ -3,13 +3,14 @@ import { DecodeText } from "./ascii/DecodeText";
 import { Container } from "./Container";
 import { CopyEmail } from "./CopyEmail";
 import { IconLink, outlineButton } from "./IconLink";
-import { DiscordIcon, GitHubIcon, LinkedInIcon } from "./icons";
+import { DiscordIcon, GitHubIcon, InstagramIcon, LinkedInIcon } from "./icons";
 
 const { identity, ui } = site;
 
 const social = [
   { href: identity.linkedin, label: ui.social.linkedin, Icon: LinkedInIcon },
   { href: identity.github, label: ui.social.github, Icon: GitHubIcon },
+  { href: identity.instagram, label: ui.social.instagram, Icon: InstagramIcon },
   { href: identity.discord, label: ui.social.discord, Icon: DiscordIcon },
 ].filter((l) => !isTodo(l.href));
 
