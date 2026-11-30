@@ -41,24 +41,26 @@ Do not invent facts. Anything not here is a `TODO_*` value.
    - Visit: https://educational-games-virid.vercel.app/
    - Image: `public/images/projects/clevr-ai.jpg` (1919x1079 screenshot, level "Farmyard Flow"). Alt: "Clevr AI level Farmyard Flow: a 3D farm grid next to a block-code automation panel".
 2. **AI Academic Advisor** · Sep 2026 – Present
-   - Story: "Getting a straight answer about your degree plan usually means waiting for an advising appointment. This assistant answers questions like what to take next or when you'll graduate instantly, grounded in university data that's re-scraped every day."
+   - Story: "An AI advising chatbot for Detroit Mercy, grounded in real university course, schedule, and advising data that's updated nightly, so students get accurate answers about what to take next and when they'll graduate."
    - Stack: Next.js, TypeScript, PostgreSQL
    - Visit: https://www.udmadvisor.com/
    - Optional demo video: TODO_ADVISOR_VIDEO (secondary "Watch demo" link only when present)
    - Image: `public/images/projects/udm-advisor.jpg` (1919x1079 screenshot of the UDM Advisor Assistant home page). Alt: "UDM Advisor Assistant home page with course viewer, degree plans and chatbot".
 3. **Roblox Game Developer** · May 2025 – Present
    - Stats: "5.37M+" total visits · "6" games across different genres
-   - Story: "From planning to publishing, I solo develop complete multiplayer experiences: the idea, the gameplay systems, the UI and the launch."
+   - Story: "From planning to publishing, I develop complete multiplayer experiences built for players of all ages, on any device. I share what I've learned along the way on my YouTube channel, linked below."
    - Stack: Luau, Figma, Blender
    - Visit: https://yanns-studios.vercel.app/ · secondary link: YouTube https://www.youtube.com/@Yann4dev, shown as a YouTube icon button (YouTube appears ONLY here)
    - Collage images (square, 512x512) in `public/images/projects/roblox/`: hatch-a-dragon, brainrot-tag, grow-bamboo, paint-or-die, back-to-rooms, race-pandas (.jpg). Alts: "Hatch a Dragon! game icon", "BRAINROT TAG! game icon", "Grow Bamboo For Pandas! game icon", "Paint or Die game icon", "Back To Rooms game icon", "Race Pandas! game icon".
 
 ## About me
-- Paragraph (one): "I'm a CS and Software Engineering student at Detroit Mercy and the captain of our D1 men's soccer team. I love building projects with real use cases that make a difference for others, whether that's a game, a learning tool, or a product for my university. Game development has been a big focus of mine, but it's far from the only thing I build. Through being a teaching assistant, developing learning games for students, and creating educational YouTube content, I've discovered that I love teaching and inspiring others. I'm a hungry learner who loves keeping up with where technology is headed, and I'm always ready to dive into something new."
+- Paragraphs (two, no underline):
+  1. "I'm a CS and Software Engineering student at Detroit Mercy and the captain of our D1 men's soccer team. I love building projects with real use cases that make a difference for others, whether that's a game, a learning tool, or a product for my university. Game development has been a big focus of mine, but it's far from the only thing I build."
+  2. "Through being a teaching assistant, developing learning games for students, and creating educational YouTube content, I've discovered that I love teaching and inspiring others. I'm a hungry learner who loves keeping up with where technology is headed, and I'm always ready to dive into something new."
 - Right column: the portrait (ASCII smiley that reveals the soccer photo on hover/tap). The portrait no longer appears in the hero.
 - Facts (label → value):
   - Education → B.S. Computer Science + M.S. Software Engineering, University of Detroit Mercy
-  - Graduating → Apr 2028 (B.S. Apr 2027, M.S. Apr 2028)
+  - Graduating → two lines: "Undergraduate April 2027" / "Graduate April 2028"
   - Athletics → NCAA D1 men's soccer, team captain
   - Currently → Research assistant on Clevr AI
 

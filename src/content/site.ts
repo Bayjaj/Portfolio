@@ -61,9 +61,9 @@ export type Project = {
 };
 
 export type About = {
-  paragraph: string;
-  /** Phrase inside the paragraph that gets the subtle signal underline. */
-  highlight: string;
+  /** Rendered as separate paragraphs, in order. */
+  paragraphs: string[];
+  /** A value may contain "\n" for a line break. */
   facts: { label: string; value: string }[];
 };
 
@@ -223,7 +223,7 @@ export const site: SiteContent = {
       title: "AI Academic Advisor",
       timeframe: "Sep 2026 – Present",
       story:
-        "Getting a straight answer about your degree plan usually means waiting for an advising appointment. This assistant answers questions like what to take next or when you'll graduate instantly, grounded in university data that's re-scraped every day.",
+        "An AI advising chatbot for Detroit Mercy, grounded in real university course, schedule, and advising data that's updated nightly, so students get accurate answers about what to take next and when they'll graduate.",
       stack: ["Next.js", "TypeScript", "PostgreSQL"],
       visit: "https://www.udmadvisor.com/",
       secondary: { label: "Watch demo", href: TODO_ADVISOR_VIDEO },
@@ -245,7 +245,7 @@ export const site: SiteContent = {
         { value: "6", label: "games across different genres" },
       ],
       story:
-        "From planning to publishing, I solo develop complete multiplayer experiences: the idea, the gameplay systems, the UI and the launch.",
+        "From planning to publishing, I develop complete multiplayer experiences built for players of all ages, on any device. I share what I've learned along the way on my YouTube channel, linked below.",
       stack: ["Luau", "Figma", "Blender"],
       visit: "https://yanns-studios.vercel.app/",
       secondary: { label: "YouTube channel", href: "https://www.youtube.com/@Yann4dev", icon: "youtube" },
@@ -263,16 +263,16 @@ export const site: SiteContent = {
     },
   ],
   about: {
-    paragraph:
-      "I'm a CS and Software Engineering student at Detroit Mercy and the captain of our D1 men's soccer team. I love building projects with real use cases that make a difference for others, whether that's a game, a learning tool, or a product for my university. Game development has been a big focus of mine, but it's far from the only thing I build. Through being a teaching assistant, developing learning games for students, and creating educational YouTube content, I've discovered that I love teaching and inspiring others. I'm a hungry learner who loves keeping up with where technology is headed, and I'm always ready to dive into something new.",
-    highlight: "D1 men's soccer team",
+    paragraphs: [
+      "I'm a CS and Software Engineering student at Detroit Mercy and the captain of our D1 men's soccer team. I love building projects with real use cases that make a difference for others, whether that's a game, a learning tool, or a product for my university. Game development has been a big focus of mine, but it's far from the only thing I build.",
+      "Through being a teaching assistant, developing learning games for students, and creating educational YouTube content, I've discovered that I love teaching and inspiring others. I'm a hungry learner who loves keeping up with where technology is headed, and I'm always ready to dive into something new.",
+    ],
     facts: [
       {
         label: "Education",
         value: "B.S. Computer Science + M.S. Software Engineering, University of Detroit Mercy",
       },
-      // B.S. Apr 2027, M.S. Apr 2028.
-      { label: "Graduating", value: "Apr 2028" },
+      { label: "Graduating", value: "Undergraduate April 2027\nGraduate April 2028" },
       { label: "Athletics", value: "NCAA D1 men's soccer, team captain" },
       { label: "Currently", value: "Research assistant on Clevr AI" },
     ],
