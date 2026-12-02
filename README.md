@@ -8,7 +8,7 @@ Source for my personal portfolio site. I'm a software engineer finishing a B.S. 
 
 - **Experience:** undergraduate research on Clevr AI, a web engineering internship at TiriVelo, and an IT internship at 3-Dimensional Services Group
 - **Projects:**
-  - [Clevr AI](https://educational-games-virid.vercel.app/): teaches programming fundamentals through puzzle games themed by AI around each student's interests, in the browser or in VR
+  - [Clevr AI](https://educational-games-portfolio.vercel.app/): teaches programming fundamentals through puzzle games themed by AI around each student's interests, in the browser or in VR
   - [AI Academic Advisor](https://www.udmadvisor.com/): answers students' degree-planning questions from university course data that is refreshed daily
   - [Roblox games](https://yanns-studios.vercel.app/): six multiplayer games with over 5 million combined visits ([source](https://github.com/Bayjaj/Yanns-Studios))
 - **About and contact:** a short bio plus links to LinkedIn and GitHub

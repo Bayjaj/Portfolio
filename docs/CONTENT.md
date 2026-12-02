@@ -38,7 +38,7 @@ Do not invent facts. Anything not here is a `TODO_*` value.
 1. **Clevr AI** · Feb 2026 – Present
    - Story: "Students tune out when coding lessons feel generic. Clevr AI turns programming fundamentals into puzzle games themed by AI around each student's own interests, playable in the browser or in VR."
    - Stack: three.js, WebXR, React, Blockly, OpenAI
-   - Visit: https://educational-games-virid.vercel.app/
+   - Visit: https://educational-games-portfolio.vercel.app/
    - Image: `public/images/projects/clevr-ai.jpg` (1919x1079 screenshot, level "Farmyard Flow"). Alt: "Clevr AI level Farmyard Flow: a 3D farm grid next to a block-code automation panel".
 2. **AI Academic Advisor** · Sep 2026 – Present
    - Story: "An AI advising chatbot for Detroit Mercy, grounded in real university course, schedule, and advising data that's updated nightly, so students get accurate answers about what to take next and when they'll graduate."

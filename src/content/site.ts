@@ -208,7 +208,7 @@ export const site: SiteContent = {
       story:
         "Students tune out when coding lessons feel generic. Clevr AI turns programming fundamentals into puzzle games themed by AI around each student's own interests, playable in the browser or in VR.",
       stack: ["three.js", "WebXR", "React", "Blockly", "OpenAI"],
-      visit: "https://educational-games-virid.vercel.app/",
+      visit: "https://educational-games-portfolio.vercel.app/",
       media: {
         kind: "image",
         image: {
